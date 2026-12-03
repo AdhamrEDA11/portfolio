@@ -492,6 +492,21 @@ export const skillCategories = [
     ]
   },
   {
+    category: "Looker",
+    groups: [
+      {
+        title: "Key Skills:",
+        items: [
+          "Data Visualization",
+          "Interactive Dashboards",
+          "LookML (Looker Modeling Language)",
+          "Connecting to Multiple Data Sources",
+          "Building Explores and dashboards for business reporting"
+        ]
+      }
+    ]
+  },
+  {
     category: "SQL",
     groups: [
       {
