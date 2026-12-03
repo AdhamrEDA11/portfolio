@@ -41,6 +41,11 @@ export default function Certifications() {
                     </h3>
                     <p className="mt-1 text-sm text-white/80">{cert.issuer}</p>
                     <p className="num mt-1 text-xs text-white/60">{cert.date}</p>
+                    {"recipient" in cert && cert.recipient && (
+                      <p className="mt-1 text-xs text-white/60">
+                        {isAr ? `الحاصل على الشهادة: ${cert.recipient}` : `Awarded to ${cert.recipient}`}
+                      </p>
+                    )}
 
                     {"extra" in cert && cert.extra && (
                       <p className="num mt-2 text-sm font-medium text-accent-green">{cert.extra}</p>
@@ -75,6 +80,11 @@ export default function Certifications() {
                   {cert.title}
                 </h3>
                 <p className="mt-1.5 text-sm text-ink-600 dark:text-ink-300">{cert.issuer}</p>
+                {"recipient" in cert && cert.recipient && (
+                  <p className="mt-1 text-xs text-ink-500 dark:text-ink-400">
+                    {isAr ? `الحاصل على الشهادة: ${cert.recipient}` : `Awarded to ${cert.recipient}`}
+                  </p>
+                )}
               </div>
             </div>
           ))}
