@@ -632,7 +632,7 @@ export const certifications = [
 export const heroStats = [
   { value: "7", label: "End-to-End Analytics Projects" },
   { value: "4", label: "Core Analytics Tools" },
-  { value: "3", label: "Certifications Earned" },
+  { value: String(certifications.length), label: "Certifications Earned" },
   { value: "Power BI · SQL · Python · Excel", label: "Toolkit" }
 ];
 
