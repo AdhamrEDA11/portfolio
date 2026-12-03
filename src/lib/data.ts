@@ -625,7 +625,7 @@ export const certifications = [
     issuer: "Google Cloud",
     date: "Issued Nov 2026",
     recipient: "Adham Reda",
-    image: "/images/certifications/looker-award.svg",
+    image: "/images/certifications/looker-award-full.svg",
     verifyUrl: "https://www.credly.com/go/RPBTsaALHgNVIMVVeNt6yg"
   }
 ];
