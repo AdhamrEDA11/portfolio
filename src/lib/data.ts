@@ -619,6 +619,13 @@ export const certifications = [
     topics: ["Data Analysis", "Data Visualization", "Data Cleaning"],
     image: "/images/certifications/ibm-data-fundamentals.png",
     verifyUrl: "https://www.credly.com/badges/60621dc3-eba2-4ed2-a46c-41a7826c4230"
+  },
+  {
+    title: "Prepare Data for Looker Dashboards and Reports",
+    issuer: "Google Cloud",
+    date: "Issued Nov 2026",
+    image: "/images/certifications/google-cloud-looker-dashboards.png",
+    verifyUrl: "https://www.credly.com/go/RPBTsaALHgNVIMVVeNt6yg"
   }
 ];
 
