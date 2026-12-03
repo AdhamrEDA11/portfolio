@@ -624,6 +624,7 @@ export const certifications = [
     title: "Prepare Data for Looker Dashboards and Reports",
     issuer: "Google Cloud",
     date: "Issued Nov 2026",
+    recipient: "Adham Reda",
     image: "/images/certifications/google-cloud-looker-dashboards.png",
     verifyUrl: "https://www.credly.com/go/RPBTsaALHgNVIMVVeNt6yg"
   }
