@@ -1,3 +1,7 @@
+![The portfolio site running at adham-reda77.vercel.app](images/00-cover.png)
+
+**[Live site](https://adham-reda77.vercel.app)** · Next.js 14, TypeScript, Tailwind · one page per project, with the full write-up
+
 # Adham Reda — Data Analyst Portfolio
 
 Production-ready personal portfolio built with Next.js 14 (App Router), TypeScript, and Tailwind CSS.
