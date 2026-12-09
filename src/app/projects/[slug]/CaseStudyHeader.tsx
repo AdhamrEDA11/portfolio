@@ -8,8 +8,8 @@ import { projectsAr } from "@/lib/data-ar";
 import { useLanguage } from "@/lib/language-context";
 
 const strings = {
-  en: { back: "Back to Projects", dataset: "Dataset", viewGithub: "View GitHub", linkSoon: "Link coming soon" },
-  ar: { back: "العودة للمشاريع", dataset: "حجم البيانات", viewGithub: "عرض GitHub", linkSoon: "الرابط قريبًا" }
+  en: { back: "Back to Projects", dataset: "Dataset", viewGithub: "Repository", linkSoon: "Link coming soon" },
+  ar: { back: "العودة للمشاريع", dataset: "حجم البيانات", viewGithub: "المستودع", linkSoon: "الرابط قريبًا" }
 };
 
 export default function CaseStudyHeader({ project, index }: { project: Project; index: number }) {

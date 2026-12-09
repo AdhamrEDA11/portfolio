@@ -41,6 +41,7 @@ export type Project = {
 export const projects: Project[] = [
   {
     slug: "agritech-egypt-agriculture-2000-2024",
+    githubUrl: "https://github.com/AdhamrEDA11/agritech-egypt-agriculture",
     type: "SQL Server · T-SQL · Power BI · DAX",
     title: "AgriTech — Egypt's Agriculture, 2000–2024",
     objective:
@@ -94,6 +95,7 @@ export const projects: Project[] = [
   },
   {
     slug: "blinkit-business-analytics-dashboard",
+    githubUrl: "https://github.com/AdhamrEDA11/blinkit-quick-commerce-analytics",
     type: "SQL Server · Power BI · DAX",
     title: "Blinkit Business Analytics Dashboard",
     objective:
@@ -150,6 +152,7 @@ export const projects: Project[] = [
   },
   {
     slug: "sales-analytics-dashboard-end-to-end",
+    githubUrl: "https://github.com/AdhamrEDA11/sales-analytics-powerbi-dashboard",
     type: "Power BI · DAX · End-to-End Analytics",
     title: "Sales Analytics Dashboard – End to End",
     objective:
@@ -202,6 +205,7 @@ export const projects: Project[] = [
   },
   {
     slug: "space-tourism-booking-dashboard",
+    githubUrl: "https://github.com/AdhamrEDA11/space-tourism-bookings",
     type: "Python · Streamlit · Power BI",
     title: "Space Tourism Booking Dashboard",
     objective:
@@ -311,6 +315,7 @@ export const projects: Project[] = [
   },
   {
     slug: "services-branch-analysis",
+    githubUrl: "https://github.com/AdhamrEDA11/services-branch-revenue-dashboard",
     type: "SQL Server · Power BI",
     title: "Services Branch Analysis",
     objective:
@@ -349,6 +354,7 @@ export const projects: Project[] = [
   },
   {
     slug: "superstore-sales-analysis",
+    githubUrl: "https://github.com/AdhamrEDA11/superstore-python-sales-pipeline",
     type: "Python · Excel",
     title: "Superstore Sales Analysis",
     objective:
@@ -398,6 +404,7 @@ export const projects: Project[] = [
   },
   {
     slug: "central-superstore-sales-analytics",
+    githubUrl: "https://github.com/AdhamrEDA11/central-superstore-sql-warehouse",
     type: "SQL Server · T-SQL · Data Modeling",
     title: "Central Superstore Sales Analytics",
     objective:

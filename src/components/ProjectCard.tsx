@@ -9,8 +9,8 @@ import { useLanguage } from "@/lib/language-context";
 import CountUp from "./CountUp";
 
 const strings = {
-  en: { viewFull: "View Full Dashboard", tools: "Tools", viewCaseStudy: "View Case Study", viewGithub: "View GitHub", linkSoon: "Link coming soon", scale: "Data scale" },
-  ar: { viewFull: "عرض اللوحة كاملة", tools: "الأدوات", viewCaseStudy: "عرض دراسة الحالة", viewGithub: "عرض GitHub", linkSoon: "الرابط قريبًا", scale: "حجم البيانات" }
+  en: { viewFull: "View Full Dashboard", tools: "Tools", viewCaseStudy: "View Case Study", viewGithub: "Repository", linkSoon: "Link coming soon", scale: "Data scale" },
+  ar: { viewFull: "عرض اللوحة كاملة", tools: "الأدوات", viewCaseStudy: "عرض دراسة الحالة", viewGithub: "المستودع", linkSoon: "الرابط قريبًا", scale: "حجم البيانات" }
 };
 
 const MAX_TILT = 6;
