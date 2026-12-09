@@ -29,3 +29,7 @@ Open http://localhost:3000.
 - GitHub links show "Link coming soon" until real repository URLs are added in `src/lib/data.ts`.
 - Update `siteUrl` in `src/app/layout.tsx`, `sitemap.ts`, and `robots.ts` once the site has a real domain.
 - Resume button currently links to `#` — replace `resumeUrl` in `src/lib/data.ts` with a hosted PDF link.
+
+---
+
+Code in this repository is [MIT licensed](LICENSE). The written documents and images are © 2026 Adham Reda.
