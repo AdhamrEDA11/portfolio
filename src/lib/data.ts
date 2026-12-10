@@ -303,7 +303,7 @@ export const projects: Project[] = [
       {
         heading: "Final Outcome",
         body: [
-          "A validated, interactive Power BI dashboard that lets stakeholders explore $306M+ in analyzed revenue by provider, channel, seat class, and customer segment without touching raw data."
+          "A validated, interactive Power BI dashboard that lets stakeholders explore $306.09B in analyzed revenue by provider, channel, seat class, and customer segment without touching raw data."
         ]
       }
     ],
