@@ -365,6 +365,19 @@ export const skillCategoriesAr = [
     ]
   },
   {
+    category: "Looker",
+    groups: [
+      {
+        title: "المهارات الأساسية:",
+        items: [
+          "تصور البيانات",
+          "لوحات بيانات تفاعلية",
+          "الاتصال بمصادر بيانات متعددة"
+        ]
+      }
+    ]
+  },
+  {
     category: "SQL",
     groups: [
       {
