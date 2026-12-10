@@ -215,6 +215,12 @@ body {
 /* Print: the case-study sections are accordions on screen; print them all open,
    in order, so a printed case study carries the full walkthrough. */
 @media print {
+  /* The navbar is fixed, so it repeats on every printed page and sits over the
+     first line of body text. Drop it in print; the theme stays as it is. */
+  header.fixed {
+    display: none !important;
+  }
+
   .acc-panel {
     display: block !important;
   }
