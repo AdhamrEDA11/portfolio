@@ -211,3 +211,29 @@ body {
     display: none;
   }
 }
+
+/* Print: the case-study sections are accordions on screen; print them all open,
+   in order, so a printed case study carries the full walkthrough. */
+@media print {
+  .acc-panel {
+    display: block !important;
+  }
+
+  .acc-panel > div {
+    overflow: visible !important;
+  }
+
+  .acc-panel > div > div {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .acc-panel + * {
+    break-inside: auto;
+  }
+
+  section,
+  li {
+    break-inside: avoid;
+  }
+}
