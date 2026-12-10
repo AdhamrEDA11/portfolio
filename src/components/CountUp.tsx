@@ -14,6 +14,16 @@ export default function CountUp({ value, duration = 1100 }: { value: string; dur
     if (!animatable || !ref.current) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
+    // Print must never show a zero or a half-finished count: a printed KPI card
+    // reading "$0.00B" is worse than no figure at all. Keep the final value in
+    // print, and snap back to it if the page is printed mid-animation.
+    if (window.matchMedia("print").matches) return;
+    const showFinal = () => {
+      if (ref.current) ref.current.textContent = value;
+      setDisplay(value);
+    };
+    window.addEventListener("beforeprint", showFinal);
+
     const token = tokens[0];
     const decimals = token.includes(".") ? token.split(".")[1].length : 0;
     const grouped = token.includes(",");
@@ -47,6 +57,7 @@ export default function CountUp({ value, duration = 1100 }: { value: string; dur
     );
     observer.observe(ref.current);
     return () => {
+      window.removeEventListener("beforeprint", showFinal);
       observer.disconnect();
       cancelAnimationFrame(frame);
     };
