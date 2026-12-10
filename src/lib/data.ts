@@ -47,9 +47,9 @@ export const projects: Project[] = [
     objective:
       "Bring 25 years of public data on crops, irrigation, climate, land and population into one view of Egyptian agriculture.",
     description:
-      "Took 8 raw files from FAOSTAT, the World Bank and NASA's MERRA-2 (about 235K rows) through profiling, cleaning and a 9-table star schema in SQL Server, then built a 7-page interactive Power BI report with custom DAX.",
+      "Took 8 raw files from FAOSTAT, the World Bank and NASA's MERRA-2 through profiling, cleaning and a 9-table star schema in SQL Server, loading 235K rows, then built a 7-page interactive Power BI report with custom DAX.",
     tools: ["SQL Server", "T-SQL", "Power BI", "DAX", "Data Modeling"],
-    datasetScale: "~235K raw rows · 8 source tables · 9 star-schema tables",
+    datasetScale: "235K rows loaded · 8 source files · 9 star-schema tables",
     keyResultLabel: "Production Growth",
     keyResultValue: "+51.8%",
     image: "/images/agritech-gallery/overview.png",
@@ -78,7 +78,7 @@ export const projects: Project[] = [
     ],
     caseStudy: [
       { heading: "Business Problem", body: ["Public data on Egypt's crops, irrigation, climate, land and population sat in separate raw files from three different providers, with no shared structure for tracking 25 years of agricultural change in one place."] },
-      { heading: "Data", body: ["8 raw tables totaling roughly 235K rows from FAOSTAT (crops and livestock, irrigated land), the World Bank (arable land, CO2, fertilizer, population) and NASA's MERRA-2 climate grids (rainfall, temperature), arriving in three different shapes: long FAOSTAT rows, wide World Bank year-columns, and wide MERRA-2 month-columns."] },
+      { heading: "Data", body: ["8 raw tables from FAOSTAT (crops and livestock, irrigated land), the World Bank (arable land, CO2, fertilizer, population) and NASA's MERRA-2 climate grids (rainfall, temperature), loaded as 235K rows in SQL Server, arriving in three different shapes: long FAOSTAT rows, wide World Bank year-columns, and wide MERRA-2 month-columns."] },
       { heading: "Profiling (SQL Server)", body: ["Profiled every raw table before touching it — row counts, distinct values, NULL rates and data-quality flags. The FAOSTAT profiling step caught a real error in the project brief: codes 5111/5114 were assumed to be irrigated/rainfed area, but the data showed they were livestock and bee stock counts, not land at all. Irrigation was pulled from the correct source file instead."] },
       { heading: "Cleaning", body: ["Standardized each source to Egypt, 2000–2024, with typed numeric columns and dropped notes/duplicate columns. The FAOSTAT table was filtered down to just the three real crop metrics (area harvested, yield, production) from 22,568 raw rows to 7,185 clean rows across 140 items."] },
       { heading: "Star-Schema Modeling", body: ["Built 5 dimension tables (Dim_Year, Dim_Item, Dim_Location, Dim_Country, Calendar) and 4 fact tables (Fact_Crops, Fact_Irrigated, Fact_Country_Year, Fact_Climate) with surrogate keys and a defined grain for each — for example Fact_Crops uses MAX(CASE WHEN...) to pivot three FAOSTAT element rows into three measure columns per item-year, and Fact_Climate resolves a 3-letter month code to a YearMonthKey with CHARINDEX to join rainfall and temperature on one integer."] },
@@ -101,9 +101,9 @@ export const projects: Project[] = [
     objective:
       "Turn a large quick-commerce dataset into a single, decision-ready view of orders, customers, products, delivery, inventory, and marketing performance.",
     description:
-      "Built the full pipeline on ~250K rows: cleaned and standardized the raw data in SQL Server, modeled fact and dimension tables with a calendar table, then delivered a 7-page interactive Power BI report with custom DAX measures.",
+      "Built the full pipeline in SQL Server: cleaned and standardized the raw data, modeled fact and dimension tables with a calendar table, then delivered a 7-page interactive Power BI report with custom DAX measures.",
     tools: ["SQL Server", "T-SQL", "Power BI", "DAX", "Data Modeling"],
-    datasetScale: "~250K rows · 12 SQL Server tables · 50K orders",
+    datasetScale: "12 SQL Server tables · 50K orders",
     keyResultLabel: "Total Revenue",
     keyResultValue: "$232M",
     image: "/images/blinkit-gallery/overview.png",
@@ -134,7 +134,7 @@ export const projects: Project[] = [
     ],
     caseStudy: [
       { heading: "Business Problem", body: ["Order, customer, product, delivery, inventory, and marketing data lived in separate raw tables, with no single view for tracking how the business was performing from 2023 to 2025."] },
-      { heading: "Data", body: ["Around 250K rows across a 12-table SQL Server database (blinkit_depi), with the largest tables near 150K rows and several near 50K, covering 50K orders, 21.67K customers, 237 products in 11 categories, delivery performance, daily inventory, customer feedback, and marketing campaigns."] },
+      { heading: "Data", body: ["A 12-table SQL Server database (blinkit_depi) covering 50K orders, 21.67K customers, 237 products in 11 categories, delivery performance, daily inventory, customer feedback, and marketing campaigns."] },
       { heading: "Data Cleaning & Standardization (SQL Server)", body: ["Cleaned the raw data and standardized formats directly in SQL Server before it reached the reporting layer, so every table joined consistently."] },
       { heading: "Data Modeling", body: ["Built fact and dimension tables, a calendar table for time intelligence, and lookup tables such as payment method, then connected them into a relational model in Power BI that drives every page of the report."] },
       { heading: "Orders & Revenue", body: ["Tracked $232M in revenue across 50K orders with a $4.65K average order value, split almost evenly across four payment methods: Wallet (25.35%), UPI (25.05%), Card (24.83%), and Cash (24.77%)."] },
