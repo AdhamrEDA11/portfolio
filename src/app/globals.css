@@ -221,6 +221,12 @@ body {
     display: none !important;
   }
 
+  /* That navbar's space is reserved with padding on the case-study main;
+     in print the padding is just an empty band above the first line. */
+  main#main {
+    padding-top: 0 !important;
+  }
+
   .acc-panel {
     display: block !important;
   }
