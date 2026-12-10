@@ -47,9 +47,9 @@ export const projects: Project[] = [
     objective:
       "Bring 25 years of public data on crops, irrigation, climate, land and population into one view of Egyptian agriculture.",
     description:
-      "Took 8 raw files from FAOSTAT, the World Bank and NASA's MERRA-2 through profiling, cleaning and a 9-table star schema in SQL Server, loading 235K rows, then built a 7-page interactive Power BI report with custom DAX.",
+      "Built as a team project on the DEPI program: 13 source files, 8 provider data files plus 5 soil summaries, from FAOSTAT, the World Bank and NASA's MERRA-2, taken through profiling, cleaning and a 9-table star schema in SQL Server, loading 235K rows, then a 7-page interactive Power BI report with custom DAX.",
     tools: ["SQL Server", "T-SQL", "Power BI", "DAX", "Data Modeling"],
-    datasetScale: "235K rows loaded · 8 source files · 9 star-schema tables",
+    datasetScale: "235K rows loaded · 13 source files (8 provider + 5 soil) · 9 star-schema tables",
     keyResultLabel: "Production Growth",
     keyResultValue: "+51.8%",
     image: "/images/agritech-gallery/overview.png",
@@ -77,6 +77,7 @@ export const projects: Project[] = [
       { group: "Power BI", items: ["Star-Schema Modeling", "Custom DAX Measures", "7-Page Interactive Report"] }
     ],
     caseStudy: [
+      { heading: "Team", body: ["Built as a team project on the DEPI (Digital Egypt Pioneers Initiative) data analyst program."] },
       { heading: "Business Problem", body: ["Public data on Egypt's crops, irrigation, climate, land and population sat in separate raw files from three different providers, with no shared structure for tracking 25 years of agricultural change in one place."] },
       { heading: "Data", body: ["8 raw tables from FAOSTAT (crops and livestock, irrigated land), the World Bank (arable land, CO2, fertilizer, population) and NASA's MERRA-2 climate grids (rainfall, temperature), loaded as 235K rows in SQL Server, arriving in three different shapes: long FAOSTAT rows, wide World Bank year-columns, and wide MERRA-2 month-columns."] },
       { heading: "Profiling (SQL Server)", body: ["Profiled every raw table before touching it — row counts, distinct values, NULL rates and data-quality flags. The FAOSTAT profiling step caught a real error in the project brief: codes 5111/5114 were assumed to be irrigated/rainfed area, but the data showed they were livestock and bee stock counts, not land at all. Irrigation was pulled from the correct source file instead."] },
@@ -101,7 +102,7 @@ export const projects: Project[] = [
     objective:
       "Turn a large quick-commerce dataset into a single, decision-ready view of orders, customers, products, delivery, inventory, and marketing performance.",
     description:
-      "Built the full pipeline in SQL Server: cleaned and standardized the raw data, modeled fact and dimension tables with a calendar table, then delivered a 7-page interactive Power BI report with custom DAX measures.",
+      "Built the full pipeline in SQL Server: cleaned and standardized the raw data, modeled fact and dimension tables with a calendar table, then delivered an 8-page interactive Power BI report, seven content pages plus a landing page, with custom DAX measures.",
     tools: ["SQL Server", "T-SQL", "Power BI", "DAX", "Data Modeling"],
     datasetScale: "12 SQL Server tables · 50K orders",
     keyResultLabel: "Total Revenue",
@@ -118,7 +119,7 @@ export const projects: Project[] = [
       { src: "/images/blinkit-gallery/data-model.png", caption: "Power BI data model — relationships across fact, dimension and calendar tables" },
       { src: "/images/blinkit-gallery/sql-server-diagram.png", caption: "SQL Server database diagram of the blinkit_depi database" },
       { src: "/images/blinkit-gallery/tsql-script.png", caption: "T-SQL working script — joins, aggregations and a lookup table build" },
-      { src: "/images/blinkit-gallery/landing-page.png", caption: "Report landing page with navigation across all 7 pages" }
+      { src: "/images/blinkit-gallery/landing-page.png", caption: "Report landing page with navigation across all 8 pages" }
     ],
     insights: [
       { label: "Total Revenue", value: "$232M" },
@@ -143,7 +144,7 @@ export const projects: Project[] = [
       { heading: "Products, Inventory & Marketing", body: ["Broke down revenue and margin (29.62% average) across 237 products, monitored stock received and damaged stock by category and quarter, and evaluated $741.1K in marketing spend: 7M impressions, 2M clicks, and 544K conversions (31.51% conversion rate), with channel ROI holding near 300% across SMS, Social Media, App, and Email."] },
       { heading: "Key Insights", body: ["Nearly 30% of deliveries (14.88K) arrive late, revenue is spread evenly across payment methods and marketing channels, and about a quarter of the customer base (5,478) is inactive."] },
       { heading: "Business Recommendations", body: ["Focus operational effort on the roughly 30% of delayed deliveries, and target the inactive customer segment with reactivation campaigns."] },
-      { heading: "Conclusion", body: ["The result is an end-to-end solution, from raw data in SQL Server to a 7-page Power BI report, that lets the business monitor sales, customers, delivery, inventory, and marketing in one place."] }
+      { heading: "Conclusion", body: ["The result is an end-to-end solution, from raw data in SQL Server to an 8-page Power BI report, seven content pages plus a landing page, that lets the business monitor sales, customers, delivery, inventory, and marketing in one place."] }
     ],
     recommendations: [
       "Focus operations on the ~30% of deliveries that arrive late (14.88K orders)",
@@ -158,7 +159,7 @@ export const projects: Project[] = [
     objective:
       "Build a full, multi-page Power BI reporting suite covering sales, product, territory, and order-fulfillment performance from a single data model.",
     description:
-      "Designed an end-to-end Power BI solution — star-schema data model, 25+ custom DAX measures, a custom dark theme, and a 5-page interactive report — to track $30.09M in sales across products, territories, and order operations.",
+      "Designed an end-to-end Power BI solution — star-schema data model, 19 DAX measures driving the pages out of a 28-measure table, a custom dark theme, and a 5-page interactive report — to track $30.09M in sales across products, territories, and order operations.",
     tools: ["Power BI", "DAX", "Data Modeling", "Report Design"],
     datasetScale: "1,465 orders · 85,866 units · 250 products",
     keyResultLabel: "Total Sales",
@@ -181,16 +182,16 @@ export const projects: Project[] = [
     ],
     workflow: [
       { group: "Data Modeling", items: ["Star Schema", "Fact/Dimension Tables", "Date Table"] },
-      { group: "DAX", items: ["25+ Custom Measures", "YoY & YTD/QTD Comparisons", "Ranking & Status Logic"] },
+      { group: "DAX", items: ["19 Measures on the Pages", "YoY & YTD/QTD Comparisons", "Ranking & Status Logic"] },
       { group: "Report Design", items: ["5-Page Navigation", "Custom Dark Theme", "Cross-Filtering"] }
     ],
     caseStudy: [
       { heading: "Business Problem", body: ["Sales, product, territory, and fulfillment performance were scattered across raw order data with no single, decision-ready view for stakeholders."] },
       { heading: "Data Modeling", body: ["Built a star-schema model in Power BI: a central factSales table (order, product, customer, ship method, status, and territory keys, plus sales, quantity, freight, and tax) connected to DimProduct, DimTerritory, DimShipmethod, DimStatus, and a dedicated calendar table."] },
-      { heading: "DAX Measures", body: ["Created a dedicated measures table with 25+ DAX measures, including Average Order Value, Average Monthly Sales, Sales Growth %, Sales LY/PY, QTD Sales, On-Time Delivery %, Late Orders %, and Top Product."] },
+      { heading: "DAX Measures", body: ["Created a dedicated measures table of 28 DAX measures, 19 of which the pages use, including Average Order Value, Average Monthly Sales, Sales Growth %, Sales LY/PY, QTD Sales, On-Time Delivery %, Late Orders %, and Top Product."] },
       { heading: "Sales Analysis", body: ["Tracked total, YTD ($5.93M), and QTD ($1.76M) sales alongside a monthly sales trend and year-over-year growth reaching 146.56%."] },
       { heading: "Product Performance", body: ["Broke down sales across 250 products by category and sub-category, surfacing the top 10 sub-categories by sales and revealing Bikes as the dominant category at 80.54% of total sales."] },
-      { heading: "Territory Performance", body: ["Mapped sales by territory and territory group, ranking the top 5 territories: Canada (35.20%), Northwest (20.45%), France (15.31%), and the United Kingdom (14.22%)."] },
+      { heading: "Territory Performance", body: ["Mapped sales by territory and territory group, ranking the four largest territories: Canada (35.20%), Northwest (20.45%), France (15.31%) and the United Kingdom (14.22%), 85.18% of sales between them."] },
       { heading: "Orders & Operations", body: ["Monitored 1,465 orders and 85,866 units across order status (shipped, approved, in process, cancelled, rejected, backordered), freight cost, and a 7-day average delivery time at a 100% on-time delivery rate, measured against the due date because the fact table holds no delivered date."] },
       { heading: "Report Design", body: ["Designed a custom dark 'Sales Performance' theme applied consistently across all 5 report pages for a cohesive, presentation-ready look."] },
       { heading: "Key Insights", body: ["Canada and Northwest together generate over 55% of total sales, Bikes alone drives 80.5% of category revenue, and delivery performance holds at 100% on-time against the due date despite the order volume."] },
@@ -365,9 +366,9 @@ export const projects: Project[] = [
     objective:
       "Identify sales, profit, regional, category, and discount-related patterns in a retail order dataset.",
     description:
-      "Built an OOP-based Python pipeline (loading, cleaning, feature engineering, EDA, KPI reporting) alongside an interactive Excel dashboard to analyze 9,994 retail order records.",
+      "Built an OOP-based Python pipeline (loading, cleaning, feature engineering, EDA, KPI reporting) alongside an interactive Excel dashboard to analyze 9,994 retail order lines.",
     tools: ["Python", "pandas", "matplotlib", "seaborn", "Excel"],
-    datasetScale: "9,994 records · 5,009 orders",
+    datasetScale: "9,994 order lines · 5,009 orders",
     keyResultLabel: "Total Sales",
     keyResultValue: "$2.29M",
     image: "/images/superstore-gallery/excel-dashboard.png",
@@ -392,12 +393,12 @@ export const projects: Project[] = [
       { group: "Excel", items: ["Dashboard", "Slicers", "Pivot Tables"] }
     ],
     caseStudy: [
-      { heading: "Problem", body: ["The business needed to understand where profit was being lost despite healthy sales volume across 9,994 order records."] },
+      { heading: "Problem", body: ["The business needed to understand where profit was being lost despite healthy sales volume across 9,994 order lines."] },
       { heading: "Data", body: ["A retail order dataset spanning region, category, ship mode, and discount level, with sales and profit recorded per line item across 5,009 unique orders."] },
       { heading: "Data Pipeline (Python)", body: ["Built a reusable, object-oriented pipeline in pandas: a loader class, a DataCleaner (missing-value imputation, deduplication, IQR-based outlier capping on sales, profit, discount and quantity), and a FeatureEngineer that added profit margin, shipping duration, and a sales-performance tier per order."] },
       { heading: "Statistical Analysis (Python)", body: ["On the cleaned, outlier-capped dataset: total sales of $1.40M, total profit of $160.6K, an 11.45% profit margin, a 14% average discount, and a 3.96-day average shipping time. Office Supplies led sales by category and the West led by region; Paper was the most profitable sub-category and Tables the least."] },
       { heading: "Exploratory Analysis", body: ["Used matplotlib and seaborn to visualize a correlation heatmap, sales and profit distributions, profit by category and sub-category, and sales-vs-profit relationships, plus an automated KPI report generator."] },
-      { heading: "Dashboard (Excel)", body: ["Built a separate interactive Excel dashboard directly on the full raw dataset (9,994 orders, $2.29M in sales, $286K in profit) with slicers for region, category, and ship mode, visualizing profit by category, profit by region, and profit trend over time."] },
+      { heading: "Dashboard (Excel)", body: ["Built a separate interactive Excel dashboard directly on the full raw dataset (9,994 order lines, $2.29M in sales, $286K in profit) with slicers for region, category, and ship mode, visualizing profit by category, profit by region, and profit trend over time."] },
       { heading: "Key Insights", body: ["On the raw dashboard data, profit turns negative once discounts exceed roughly 20–30%, and profit contribution varies substantially by region and category — consistent with the Python analysis showing Office Supplies and the West as the strongest performers."] },
       { heading: "Business Recommendations", body: ["Cap discounting in categories where profit erodes fastest, and reallocate focus toward regions and categories — like Office Supplies in the West — with stronger profit-to-sales ratios."] },
       { heading: "Conclusion", body: ["The result is a two-part deliverable: a reusable Python pipeline for outlier-aware statistical analysis, and a raw-data Excel dashboard for interactive, day-to-day exploration."] }
@@ -417,7 +418,7 @@ export const projects: Project[] = [
     description:
       "Designed a star-schema data warehouse in SQL Server for the Central Superstore dataset, with dimension and fact tables, deduplication, surrogate keys, indexing, KPI views, and stored procedures for reusable reporting.",
     tools: ["SQL Server", "T-SQL", "Data Modeling", "Analytical SQL"],
-    datasetScale: "2,323 records · 1,175 orders · 629 customers",
+    datasetScale: "2,323 order lines · 1,175 orders · 629 customers",
     keyResultLabel: "Total Sales",
     keyResultValue: "$501.2K",
     image: "/images/centralsuperstore-gallery/star-schema.png",
@@ -455,6 +456,49 @@ export const projects: Project[] = [
     recommendations: [
       "Review Furniture's discounting and cost structure \u2014 it sells nearly as much as Technology but loses money overall",
       "Prioritize Technology for continued investment given its outsized share of total profit"
+    ]
+  },
+  {
+    slug: "car-inventory-sales-dashboard",
+    githubUrl: "https://github.com/AdhamrEDA11/car-inventory-sales-dashboard",
+    type: "Excel · PivotTable · Power Query",
+    title: "Car Inventory & Sales Dashboard",
+    objective:
+      "Answer what is in stock, what has sold, what it earned, and what is still sitting on the lot, from one 1,000-vehicle workbook.",
+    description:
+      "One Excel workbook over 1,000 vehicle records: six sheets, 1,788 worksheet formulas, a PivotTable and 36 charts that answer what is in stock, what has sold, what it earned and what is still sitting on the lot.",
+    tools: ["Excel", "PivotTable", "Power Query", "Dynamic Arrays"],
+    datasetScale: "1,000 vehicles · 24 fields · model years 2019–2025",
+    keyResultLabel: "Revenue on Sold Units",
+    keyResultValue: "$27.4M",
+    image: "/images/car-inventory-dashboard.png",
+    gallery: [
+      { src: "/images/car-inventory-dashboard.png", caption: "The dashboard sheet: KPIs, brand performance, regional breakdown and sales trends" },
+      { src: "/images/car-inventory-gallery/key-metrics.png", caption: "Key metrics and the workbook guide: 1,000 vehicles, 575 sold, $27,365,500 revenue, $9,127,800 profit" },
+      { src: "/images/car-inventory-gallery/pivot.png", caption: "The PivotTable behind the dashboard, by brand and status" }
+    ],
+    insights: [
+      { label: "Vehicles", value: "1,000" },
+      { label: "Sold", value: "575" },
+      { label: "Revenue on Sold", value: "$27.4M" },
+      { label: "Realised Profit", value: "$9.13M" },
+      { label: "Margin", value: "33.4%" },
+      { label: "Still Held", value: "425" }
+    ],
+    workflow: [
+      { group: "Excel", items: ["Worksheet Formulas", "Dynamic Arrays", "PivotTable", "Power Query"] },
+      { group: "Reporting", items: ["36 Charts", "6 Sheets", "Live KPI Cards"] }
+    ],
+    caseStudy: [
+      { heading: "Business Problem", body: ["A dealership needs four answers from one workbook: what is in stock, what has sold, what it earned, and what is still sitting on the lot."] },
+      { heading: "The Workbook", body: ["Six sheets over 1,000 vehicle records and 24 fields, model years 2019 to 2025: 1,788 worksheet formulas, a PivotTable built on the Excel Data Model, four Power Query connections and 36 charts."] },
+      { heading: "What It Found", body: ["575 of the 1,000 vehicles sold, a 57.5% sell-through, for $27,365,500 of revenue and $9,127,800 of realised profit at a 33.4% margin. The other 425 units are still held, $13,881,800 of stock at cost."] },
+      { heading: "A Known Defect", body: ["The dashboard's margin figure reads 67% while the data behind it gives 33.4%. The repository's document shows why and which cell to fix, and this page reports the workbook as it is rather than quietly correcting the number."] },
+      { heading: "Business Recommendations", body: ["Fix the margin cell before the workbook is circulated, and work the 425 held units, which carry $13,881,800 of cost and no revenue."] }
+    ],
+    recommendations: [
+      "Correct the margin cell the dashboard reads, so the page and the data agree",
+      "Work the 425 held units, which carry $13.9M of stock at cost"
     ]
   }
 ];
@@ -624,7 +668,7 @@ export const certifications = [
 ];
 
 export const heroStats = [
-  { value: "7", label: "End-to-End Analytics Projects" },
+  { value: "8", label: "End-to-End Analytics Projects" },
   { value: "4", label: "Core Analytics Tools" },
   { value: String(certifications.length), label: "Certifications Earned" },
   { value: "Power BI · SQL · Python · Excel", label: "Toolkit" }
