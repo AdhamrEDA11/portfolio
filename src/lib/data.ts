@@ -328,7 +328,6 @@ export const projects: Project[] = [
     image: "/images/services-branch-dashboard.png",
     gallery: [
       { src: "/images/services-branch-gallery/01-dashboard.png", caption: "The one-page report: four cards and four charts over 217K billed hours" },
-      { src: "/images/services-branch-gallery/02-branch-table.png", caption: "The four branch rows, as returned by a query in SQL Server" },
       { src: "/images/services-branch-gallery/03-service-rows.png", caption: "Ten service rows, the columns the model is built from" },
       { src: "/images/services-branch-gallery/04-sql-server-diagram.png", caption: "The two tables and their relationship in SQL Server" },
       { src: "/images/services-branch-gallery/05-powerbi-model.png", caption: "The model as Power BI sees it, including the date table and the measures" }
