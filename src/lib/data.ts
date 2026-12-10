@@ -8,7 +8,7 @@ export const profile = {
   github: "https://github.com/AdhamrEDA11",
   whatsapp: "https://wa.me/201027653324",
   formspreeFormId: "xbgjooaa",
-  resumeUrl: "/Adham-Reda-Resume.pdf",
+  resumeUrl: "/Adham_Reda_CV.pdf",
   cvUrl: "/Adham_Reda_CV.pdf"
 };
 
@@ -176,7 +176,6 @@ export const projects: Project[] = [
       { label: "Total Sales", value: "$30.09M" },
       { label: "Total Orders", value: "1,465" },
       { label: "Sales Growth", value: "146.56%" },
-      { label: "On-Time Delivery", value: "100%" },
       { label: "Total Quantity", value: "85,866" },
       { label: "Avg Order Value", value: "$20.54K" }
     ],
@@ -192,9 +191,9 @@ export const projects: Project[] = [
       { heading: "Sales Analysis", body: ["Tracked total, YTD ($5.93M), and QTD ($1.76M) sales alongside a monthly sales trend and year-over-year growth reaching 146.56%."] },
       { heading: "Product Performance", body: ["Broke down sales across 250 products by category and sub-category, surfacing the top 10 sub-categories by sales and revealing Bikes as the dominant category at 80.54% of total sales."] },
       { heading: "Territory Performance", body: ["Mapped sales by territory and territory group, ranking the top 5 territories: Canada (35.20%), Northwest (20.45%), France (15.31%), and the United Kingdom (14.22%)."] },
-      { heading: "Orders & Operations", body: ["Monitored 1,465 orders and 85,866 units across order status (shipped, approved, in process, cancelled, rejected, backordered), freight cost, and a 7-day average delivery time at a 100% on-time delivery rate."] },
+      { heading: "Orders & Operations", body: ["Monitored 1,465 orders and 85,866 units across order status (shipped, approved, in process, cancelled, rejected, backordered), freight cost, and a 7-day average delivery time at a 100% on-time delivery rate, measured against the due date because the fact table holds no delivered date."] },
       { heading: "Report Design", body: ["Designed a custom dark 'Sales Performance' theme applied consistently across all 5 report pages for a cohesive, presentation-ready look."] },
-      { heading: "Key Insights", body: ["Canada and Northwest together generate over 55% of total sales, Bikes alone drives 80.5% of category revenue, and delivery performance holds at 100% on-time despite the order volume."] },
+      { heading: "Key Insights", body: ["Canada and Northwest together generate over 55% of total sales, Bikes alone drives 80.5% of category revenue, and delivery performance holds at 100% on-time against the due date despite the order volume."] },
       { heading: "Business Recommendations", body: ["Prioritize account growth in Canada and Northwest given their outsized share of revenue, and diversify the category mix to reduce reliance on Bikes for the bulk of sales."] },
       { heading: "Conclusion", body: ["The result is a single, end-to-end Power BI suite that turns raw order data into a 5-page reporting system covering sales, product, territory, and operations performance."] }
     ],
@@ -249,7 +248,7 @@ export const projects: Project[] = [
       {
         heading: "Dataset Overview",
         body: [
-          "Three years of booking records (2024–2026) covering seat class, launch provider, booking channel, customer age group, nationality, ratings, and cancellations."
+          "Three years of generated booking records (2024–2026), built to test the cleaning pipeline, covering seat class, launch provider, booking channel, customer age group, nationality, ratings, and cancellations."
         ]
       },
       {
@@ -327,6 +326,13 @@ export const projects: Project[] = [
     keyResultLabel: "Total Revenue",
     keyResultValue: "$195.3M",
     image: "/images/services-branch-dashboard.png",
+    gallery: [
+      { src: "/images/services-branch-gallery/01-dashboard.png", caption: "The one-page report: four cards and four charts over 217K billed hours" },
+      { src: "/images/services-branch-gallery/02-branch-table.png", caption: "The four branch rows, as returned by a query in SQL Server" },
+      { src: "/images/services-branch-gallery/03-service-rows.png", caption: "Ten service rows, the columns the model is built from" },
+      { src: "/images/services-branch-gallery/04-sql-server-diagram.png", caption: "The two tables and their relationship in SQL Server" },
+      { src: "/images/services-branch-gallery/05-powerbi-model.png", caption: "The model as Power BI sees it, including the date table and the measures" }
+    ],
     insights: [
       { label: "Total Revenue", value: "$195.3M" },
       { label: "Total Service Hours", value: "217K" },
@@ -344,7 +350,7 @@ export const projects: Project[] = [
       { heading: "Data Modeling", body: ["Built relationships between client, department, and region tables to support flexible cross-filtering in the dashboard."] },
       { heading: "DAX Measures", body: ["Created DAX measures for total revenue, revenue share by region, and monthly and quarterly trend comparisons."] },
       { heading: "Dashboard", body: ["Delivered an interactive dashboard covering revenue by region and department, client-level reporting, and monthly/quarterly trends."] },
-      { heading: "Insights", body: ["Revenue is broadly balanced across the 4 regions, with department-level revenue concentrated across Audit, Management, Advisory, Tax, and Legal."] },
+      { heading: "Insights", body: ["Total revenue is 195.32M across 217K billed hours. Europe is 37.73% of it, then Americas 24.97%, Apac 24.96%, and Emea 12.34%.", "The five departments sit inside one percent of each other, 39.22M down to 38.86M, so the department chart says flat and nothing more.", "Monthly revenue stays between 14.9M and 17.2M across the twelve months of 2023, so the year chart is a flat line rather than a trend."] },
       { heading: "Recommendations", body: ["Use the client-level view to identify accounts contributing disproportionately to the 217K total service hours relative to revenue."] }
     ],
     recommendations: [
@@ -375,12 +381,12 @@ export const projects: Project[] = [
       { src: "/images/superstore-gallery/cleaned-dataset-excel.png", caption: "Feature-engineered dataset exported from the pipeline" }
     ],
     insights: [
-      { label: "Orders", value: "9,994" },
+      { label: "Order lines", value: "9,994" },
       { label: "Total Sales", value: "$2.29M" },
       { label: "Total Profit", value: "$286K" },
-      { label: "Profit Margin (Python)", value: "11.45%" },
-      { label: "Avg Discount (Python)", value: "14%" },
-      { label: "Avg Shipping (Python)", value: "3.96 days" }
+      { label: "Profit Margin (after cleaning cap)", value: "11.45%" },
+      { label: "Avg Discount (after cleaning cap)", value: "14%" },
+      { label: "Avg Shipping (after cleaning cap)", value: "3.96 days" }
     ],
     workflow: [
       { group: "Python", items: ["OOP Data Pipeline", "Outlier Handling (IQR)", "Feature Engineering", "EDA & Visualization"] },
@@ -463,8 +469,8 @@ export const skillCategories = [
         items: ["NumPy", "Pandas", "Matplotlib", "Seaborn"]
       },
       {
-        title: "Web Scraping:",
-        items: ["Beautiful Soup", "Scrapy"]
+        title: "Data Preparation:",
+        items: ["Cleaning & Outlier Handling (IQR)", "Feature Engineering", "KPI Reporting"]
       }
     ]
   },
@@ -477,23 +483,7 @@ export const skillCategories = [
           "Power Query",
           "Data Modeling",
           "Data Visualization",
-          "Connecting to Multiple Data Sources",
-          "Creating interactive, auto-updating dashboards with shareable links"
-        ]
-      }
-    ]
-  },
-  {
-    category: "Tableau",
-    groups: [
-      {
-        title: "Key Skills:",
-        items: [
-          "Data Visualization",
-          "Interactive Dashboards",
-          "Calculated Fields",
-          "Connecting to Multiple Data Sources",
-          "Designing clear, insight-driven dashboards for business reporting"
+          "Connecting to Multiple Data Sources"
         ]
       }
     ]
@@ -506,9 +496,7 @@ export const skillCategories = [
         items: [
           "Data Visualization",
           "Interactive Dashboards",
-          "LookML (Looker Modeling Language)",
-          "Connecting to Multiple Data Sources",
-          "Building Explores and dashboards for business reporting"
+          "Connecting to Multiple Data Sources"
         ]
       }
     ]
@@ -551,8 +539,7 @@ export const skillCategories = [
       {
         title: "Key Expertise:",
         items: [
-          "Descriptive Statistics: Measures of Frequency & Dispersion, Measures of Central Tendency & Position",
-          "Inferential Statistics: Basics of Hypothesis Testing, Confidence Intervals"
+          "Descriptive Statistics: Measures of Frequency & Dispersion, Measures of Central Tendency & Position"
         ]
       }
     ]
