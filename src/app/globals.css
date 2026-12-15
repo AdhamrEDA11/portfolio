@@ -164,8 +164,8 @@ body {
   transform: translateX(-120%);
   opacity: 0;
 }
-.platform-card:hover .platform-sheen,
-.platform-card:focus-visible .platform-sheen {
+.platform-mark:hover .platform-sheen,
+.platform-mark:focus-visible .platform-sheen {
   animation: platform-sheen 0.9s cubic-bezier(0.22, 1, 0.36, 1);
 }
 @keyframes platform-sheen {
@@ -179,12 +179,12 @@ body {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .platform-card:hover .platform-sheen,
-  .platform-card:focus-visible .platform-sheen {
+  .platform-mark:hover .platform-sheen,
+  .platform-mark:focus-visible .platform-sheen {
     animation: none;
   }
-  .platform-card:hover {
-    transform: none;
+  .platform-mark:hover span {
+    transform: none !important;
   }
 }
 
