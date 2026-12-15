@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, ExternalLink, Github, Maximize2 } from "lucide-react";
@@ -15,7 +15,26 @@ const strings = {
 };
 
 const MAX_TILT = 6;
-const SLIDE_MS = 6500;
+// One sweep: the line crosses the stage and the incoming screenshot is revealed behind it.
+const poseWipe = (
+  wipe: HTMLDivElement | null,
+  line: HTMLSpanElement | null,
+  progress: number,
+  dir: number
+) => {
+  const eased = 1 - Math.pow(1 - progress, 3);
+  if (wipe) {
+    wipe.style.clipPath =
+      dir > 0 ? `inset(0 ${(1 - eased) * 100}% 0 0)` : `inset(0 0 0 ${(1 - eased) * 100}%)`;
+  }
+  if (line) {
+    line.style.left = `${(dir > 0 ? eased : 1 - eased) * 100}%`;
+    line.style.opacity = progress > 0.02 && progress < 0.98 ? "1" : "0";
+  }
+};
+
+const HOLD_MS = 4400;
+const SWEEP_MS = 1100;
 
 export default function ProjectCard({
   project,
@@ -33,6 +52,9 @@ export default function ProjectCard({
   const stageRef = useRef<HTMLButtonElement>(null);
   const tiltRef = useRef<HTMLDivElement>(null);
   const raf = useRef(0);
+  const wipeRef = useRef<HTMLDivElement | null>(null);
+  const lineRef = useRef<HTMLSpanElement | null>(null);
+  const dirRef = useRef<1 | -1>(1);
   const [revealed, setRevealed] = useState(false);
   const [tilting, setTilting] = useState(false);
   const canTilt = useRef(false);
@@ -71,31 +93,56 @@ export default function ProjectCard({
     setTick(0);
     if (slides.length < 2) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const el = stageRef.current;
-    if (!el) return;
-    let timer: ReturnType<typeof setInterval> | undefined;
-    const start = () => {
-      if (timer === undefined) {
-        timer = setInterval(() => setTick((t) => t + 1), SLIDE_MS);
+    const stage = stageRef.current;
+    if (!stage) return;
+
+    let raf = 0;
+    let visible = false;
+    let mode: "hold" | "sweep" = "hold";
+    let phaseStart = 0;
+
+    const step = (now: number) => {
+      if (!visible) {
+        raf = 0;
+        return;
       }
-    };
-    const stop = () => {
-      if (timer !== undefined) {
-        clearInterval(timer);
-        timer = undefined;
+      if (!phaseStart) phaseStart = now;
+      if (mode === "hold") {
+        if (now - phaseStart >= HOLD_MS) {
+          setTick((t) => t + 1);
+          mode = "sweep";
+          phaseStart = now;
+        }
+      } else {
+        const progress = Math.min(1, (now - phaseStart) / SWEEP_MS);
+        poseWipe(wipeRef.current, lineRef.current, progress, dirRef.current);
+        if (progress >= 1) {
+          mode = "hold";
+          phaseStart = now;
+        }
       }
+      raf = requestAnimationFrame(step);
     };
+
     const io = new IntersectionObserver(
       (entries) => {
-        if (entries[0].isIntersecting) start();
-        else stop();
+        visible = entries[0].isIntersecting;
+        if (visible) {
+          if (mode === "sweep") {
+            poseWipe(wipeRef.current, lineRef.current, 1, dirRef.current);
+            mode = "hold";
+          }
+          phaseStart = 0;
+          if (!raf) raf = requestAnimationFrame(step);
+        }
       },
       { threshold: 0.25 }
     );
-    io.observe(el);
+    io.observe(stage);
+
     return () => {
       io.disconnect();
-      stop();
+      cancelAnimationFrame(raf);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [slideKey]);
@@ -105,7 +152,14 @@ export default function ProjectCard({
   const current = tick % slides.length;
   const base = tick === 0 ? 0 : (tick - 1 + slides.length) % slides.length;
   const wiping = tick === 0 ? null : current;
-  const dir: "ltr" | "rtl" = tick % 2 === 1 ? "ltr" : "rtl";
+  const dir: 1 | -1 = tick % 2 === 1 ? 1 : -1;
+
+  // Place the incoming screenshot at the start of its sweep before the browser paints it,
+  // so a new image never flashes in fully revealed for a frame.
+  useLayoutEffect(() => {
+    dirRef.current = dir;
+    if (tick > 0) poseWipe(wipeRef.current, lineRef.current, 0, dir);
+  }, [tick, dir]);
 
   const onCardMove = (e: React.PointerEvent<HTMLElement>) => {
     if (!canTilt.current || !cardRef.current) return;
@@ -176,10 +230,7 @@ export default function ProjectCard({
             />
           </div>
           {wiping !== null && (
-            <div
-              key={tick}
-              className={`absolute inset-0 ${dir === "ltr" ? "stage-wipe-ltr" : "stage-wipe-rtl"}`}
-            >
+            <div ref={wipeRef} className="absolute inset-0">
               <Image
                 src={slides[wiping]}
                 alt={`${project.title} — screenshot ${wiping + 1} of ${slides.length}`}
@@ -189,13 +240,7 @@ export default function ProjectCard({
               />
             </div>
           )}
-          {wiping !== null && (
-            <span
-              key={`line-${tick}`}
-              aria-hidden="true"
-              className={`stage-scan-line ${dir === "ltr" ? "stage-scan-ltr" : "stage-scan-rtl"}`}
-            />
-          )}
+          {wiping !== null && <span ref={lineRef} aria-hidden="true" className="stage-scan-line" />}
           <span className="tilt-glare absolute inset-0" aria-hidden="true" />
           <span className="stage-scan-line" aria-hidden="true" />
         </div>
