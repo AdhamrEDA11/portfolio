@@ -659,7 +659,7 @@ export const certifications = [
   },
   {
     title: "Prepare Data for Looker Dashboards and Reports",
-    issuer: "Google Cloud",
+    issuer: "Google Cloud · Skill badge",
     date: "Issued Nov 2026",
     recipient: "Adham Reda",
     image: "/images/certifications/looker-award-full.svg",

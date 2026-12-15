@@ -518,7 +518,7 @@ export const certificationsAr = [
   },
   {
     title: "تحضير البيانات للوحات Looker والتقارير",
-    issuer: "Google Cloud",
+    issuer: "شارة مهارة من Google Cloud",
     date: "صدرت نوفمبر 2026"
   }
 ];
