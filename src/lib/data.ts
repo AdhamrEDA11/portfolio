@@ -382,8 +382,8 @@ export const projects: Project[] = [
     ],
     insights: [
       { label: "Order lines", value: "9,994" },
-      { label: "Total Sales", value: "$2.29M" },
-      { label: "Total Profit", value: "$286K" },
+      { label: "Total Sales (raw)", value: "$2.29M" },
+      { label: "Total Profit (raw)", value: "$286K" },
       { label: "Profit Margin (after cleaning cap)", value: "11.45%" },
       { label: "Avg Discount (after cleaning cap)", value: "14%" },
       { label: "Avg Shipping (after cleaning cap)", value: "3.96 days" }
@@ -493,12 +493,11 @@ export const projects: Project[] = [
       { heading: "Business Problem", body: ["A dealership needs four answers from one workbook: what is in stock, what has sold, what it earned, and what is still sitting on the lot."] },
       { heading: "The Workbook", body: ["Six sheets over 1,000 vehicle records and 24 fields, model years 2019 to 2025: 1,788 worksheet formulas, a PivotTable built on the Excel Data Model, four Power Query connections and 36 charts."] },
       { heading: "What It Found", body: ["575 of the 1,000 vehicles sold, a 57.5% sell-through, for $27,365,500 of revenue and $9,127,800 of realised profit at a 33.4% margin. The other 425 units are still held, $13,881,800 of stock at cost."] },
-      { heading: "A Known Defect", body: ["The dashboard's margin figure reads 67% while the data behind it gives 33.4%. The repository's document shows why and which cell to fix, and this page reports the workbook as it is rather than quietly correcting the number."] },
-      { heading: "Business Recommendations", body: ["Fix the margin cell before the workbook is circulated, and work the 425 held units, which carry $13,881,800 of cost and no revenue."] }
+      { heading: "A Known Defect", body: ["The dashboard's margin figure reads 67% while the data behind it gives 33.4%. The repository's document shows why and which cell to fix, and this page reports the workbook as it is rather than quietly correcting the number."] }
     ],
     recommendations: [
-      "Correct the margin cell the dashboard reads, so the page and the data agree",
-      "Work the 425 held units, which carry $13.9M of stock at cost"
+      "Correct the margin cell the dashboard reads before the workbook is circulated, so the page and the data agree",
+      "Work the 425 held units, which carry $13,881,800 of stock at cost and no revenue"
     ]
   }
 ];
