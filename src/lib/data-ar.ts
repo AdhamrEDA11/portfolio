@@ -525,10 +525,17 @@ export const certificationsAr = [
 
 export const heroStatsAr = [
   { value: "8", label: "مشاريع تحليل بيانات متكاملة" },
-  { value: "4", label: "أدوات تحليل أساسية" },
+  { value: "5", label: "أدوات تحليل أساسية" },
   { value: "4", label: "شهادات حاصل عليها" },
-  { value: "Power BI · SQL · Python · Excel", label: "الأدوات" }
+  { value: "Power BI · SQL · Python · Excel · Looker", label: "الأدوات" }
 ];
+
+export const toolLabelsAr: Record<string, string> = {
+  "Data Modeling": "نمذجة بيانات",
+  "Report Design": "تصميم تقارير",
+  "Analytical SQL": "SQL تحليلي",
+  "Dynamic Arrays": "المصفوفات الديناميكية"
+};
 
 export const platformsAr = [
   { name: "خمسات" },

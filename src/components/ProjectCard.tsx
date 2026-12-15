@@ -6,6 +6,7 @@ import Link from "next/link";
 import { ArrowUpRight, Github, Maximize2 } from "lucide-react";
 import { Project } from "@/lib/data";
 import { useLanguage } from "@/lib/language-context";
+import { toolLabelsAr } from "@/lib/data-ar";
 import CountUp from "./CountUp";
 
 const strings = {
@@ -144,7 +145,7 @@ export default function ProjectCard({
               key={tool}
               className="num rounded-full border border-ink-100 bg-ink-50/70 px-3 py-1 text-xs text-ink-700 transition-colors duration-200 hover:border-accent-blue/50 hover:bg-accent-blue/10 hover:text-accent-blue dark:border-navy-border dark:bg-navy-900/60 dark:text-ink-200 dark:hover:border-accent-cyan/50 dark:hover:text-accent-cyan"
             >
-              {tool}
+              {lang === "ar" ? toolLabelsAr[tool] ?? tool : tool}
             </li>
           ))}
         </ul>

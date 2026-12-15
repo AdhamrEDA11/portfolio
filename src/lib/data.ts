@@ -669,9 +669,9 @@ export const certifications = [
 
 export const heroStats = [
   { value: "8", label: "End-to-End Analytics Projects" },
-  { value: "4", label: "Core Analytics Tools" },
+  { value: "5", label: "Core Analytics Tools" },
   { value: String(certifications.length), label: "Certifications Earned" },
-  { value: "Power BI · SQL · Python · Excel", label: "Toolkit" }
+  { value: "Power BI · SQL · Python · Excel · Looker", label: "Toolkit" }
 ];
 
 export const platforms = [

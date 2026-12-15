@@ -1,7 +1,7 @@
 "use client";
 
 import { useForm, ValidationError } from "@formspree/react";
-import { Mail, Linkedin, MessageCircle } from "lucide-react";
+import { Linkedin, MessageCircle } from "lucide-react";
 import { profile } from "@/lib/data";
 import { useLanguage } from "@/lib/language-context";
 import SectionHeader from "./SectionHeader";
@@ -12,7 +12,6 @@ const strings = {
     subtitle: "Have a data problem, analytics project, or opportunity? I'd be happy to connect.",
     connectLinkedin: "Connect on LinkedIn",
     chatWhatsapp: "Chat on WhatsApp",
-    sendEmail: "Send Me an Email",
     sent: "Message sent — thanks!",
     getBack: "I'll get back to you soon.",
     sendAnother: "Send another message",
@@ -28,7 +27,6 @@ const strings = {
     subtitle: "عندك مشكلة بيانات، مشروع تحليل، أو فرصة عمل؟ يسعدني نتواصل.",
     connectLinkedin: "تواصل عبر LinkedIn",
     chatWhatsapp: "تواصل عبر WhatsApp",
-    sendEmail: "أرسل لي إيميل",
     sent: "تم إرسال رسالتك — شكرًا!",
     getBack: "هرد عليك في أقرب وقت.",
     sendAnother: "إرسال رسالة أخرى",
@@ -54,13 +52,6 @@ export default function Contact() {
         <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
           <div className="flex flex-col gap-4">
             <a
-              href={`mailto:${profile.email}`}
-              className="focus-ring flex items-center gap-3 rounded-xl border border-ink-100 bg-white px-4 py-3.5 text-sm text-ink-900 shadow-card transition-colors hover:border-accent-blue dark:border-navy-border dark:bg-navy-850 dark:text-white dark:shadow-card-dark"
-            >
-              <Mail size={17} className="text-accent-blue" />
-              {profile.email}
-            </a>
-            <a
               href={profile.linkedin}
               target="_blank"
               rel="noreferrer"
@@ -77,12 +68,6 @@ export default function Contact() {
             >
               <MessageCircle size={17} className="text-[#25D366]" />
               {s.chatWhatsapp}
-            </a>
-            <a
-              href={`mailto:${profile.email}`}
-              className="focus-ring mt-2 inline-flex items-center justify-center rounded-lg bg-accent-blue px-5 py-3 text-sm font-medium text-white transition-colors hover:bg-accent-blue/90"
-            >
-              {s.sendEmail}
             </a>
           </div>
 

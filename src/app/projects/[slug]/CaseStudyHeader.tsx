@@ -4,7 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowLeft, Github } from "lucide-react";
 import { Project } from "@/lib/data";
-import { projectsAr } from "@/lib/data-ar";
+import { projectsAr, toolLabelsAr } from "@/lib/data-ar";
 import { useLanguage } from "@/lib/language-context";
 
 const strings = {
@@ -42,7 +42,7 @@ export default function CaseStudyHeader({ project, index }: { project: Project; 
               key={tool}
               className="num rounded-full border border-ink-100 px-3 py-1 text-xs text-ink-700 dark:border-navy-border dark:text-ink-200"
             >
-              {tool}
+              {lang === "ar" ? toolLabelsAr[tool] ?? tool : tool}
             </span>
           ))}
         </div>

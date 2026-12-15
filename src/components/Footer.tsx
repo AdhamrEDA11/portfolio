@@ -47,7 +47,7 @@ export default function Footer() {
           <a href={profile.github} target="_blank" rel="noreferrer" aria-label="GitHub" className="focus-ring hover:text-ink-900 dark:hover:text-white">
             <Github size={18} />
           </a>
-          <a href={`mailto:${profile.email}`} aria-label="Email" className="focus-ring hover:text-ink-900 dark:hover:text-white">
+          <a href="/#contact" aria-label="Contact" className="focus-ring hover:text-ink-900 dark:hover:text-white">
             <Mail size={18} />
           </a>
         </div>
