@@ -152,6 +152,45 @@ body {
   animation: stage-scan 1.1s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+/* the card's gallery sweep: the line crosses, the next screenshot is revealed behind it,
+   and the next sweep comes back the other way */
+.stage-wipe-ltr {
+  animation: stage-wipe 1.1s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.stage-wipe-rtl {
+  animation: stage-wipe-rtl 1.1s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes stage-wipe-rtl {
+  from {
+    clip-path: inset(0 0 0 100%);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+.stage-scan-ltr {
+  animation: stage-scan 1.1s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.stage-scan-rtl {
+  animation: stage-scan-rtl 1.1s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes stage-scan-rtl {
+  0% {
+    left: 100%;
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    left: 0%;
+    opacity: 0;
+  }
+}
+
 /* cursor-following glare + card spotlight (driven by --mx / --my set in JS) */
 .tilt-glare {
   background: radial-gradient(
@@ -204,7 +243,11 @@ body {
     clip-path: none;
   }
   .stage-in,
-  .stage-in .stage-scan-line {
+  .stage-in .stage-scan-line,
+  .stage-wipe-ltr,
+  .stage-wipe-rtl,
+  .stage-scan-ltr,
+  .stage-scan-rtl {
     animation: none !important;
   }
   .stage-scan-line {

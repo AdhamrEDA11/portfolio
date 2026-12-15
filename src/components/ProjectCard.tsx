@@ -15,7 +15,7 @@ const strings = {
 };
 
 const MAX_TILT = 6;
-const SLIDE_MS = 5500;
+const SLIDE_MS = 6500;
 
 export default function ProjectCard({
   project,
@@ -65,10 +65,10 @@ export default function ProjectCard({
   // The card walks through the project's real screenshots: overview, then detail, then proof.
   const slides = project.gallery && project.gallery.length > 1 ? project.gallery.map((g) => g.src) : [project.image];
   const slideKey = slides.join("|");
-  const [slide, setSlide] = useState(0);
+  const [tick, setTick] = useState(0);
 
   useEffect(() => {
-    setSlide(0);
+    setTick(0);
     if (slides.length < 2) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const el = stageRef.current;
@@ -76,7 +76,7 @@ export default function ProjectCard({
     let timer: ReturnType<typeof setInterval> | undefined;
     const start = () => {
       if (timer === undefined) {
-        timer = setInterval(() => setSlide((i) => (i + 1) % slides.length), SLIDE_MS);
+        timer = setInterval(() => setTick((t) => t + 1), SLIDE_MS);
       }
     };
     const stop = () => {
@@ -99,6 +99,13 @@ export default function ProjectCard({
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [slideKey]);
+
+  // The sweep is the transition: the scan line crosses, revealing the next screenshot behind it,
+  // and the next sweep comes back the other way with the one after that.
+  const current = tick % slides.length;
+  const base = tick === 0 ? 0 : (tick - 1 + slides.length) % slides.length;
+  const wiping = tick === 0 ? null : current;
+  const dir: "ltr" | "rtl" = tick % 2 === 1 ? "ltr" : "rtl";
 
   const onCardMove = (e: React.PointerEvent<HTMLElement>) => {
     if (!canTilt.current || !cardRef.current) return;
@@ -158,24 +165,37 @@ export default function ProjectCard({
             revealed ? "stage-in" : "stage-hidden"
           }`}
         >
-          {slides.map((src, i) => (
+          <div className="absolute inset-0">
+            <Image
+              src={slides[base]}
+              alt={wiping === null ? `${project.title} — screenshot ${base + 1} of ${slides.length}` : ""}
+              fill
+              sizes="(min-width: 1024px) 50vw, 100vw"
+              className="object-contain"
+              priority
+            />
+          </div>
+          {wiping !== null && (
             <div
-              key={src}
-              aria-hidden={i === slide ? undefined : true}
-              className={`absolute inset-0 transition-opacity duration-[900ms] ease-in-out ${
-                i === slide ? "opacity-100" : "opacity-0"
-              }`}
+              key={tick}
+              className={`absolute inset-0 ${dir === "ltr" ? "stage-wipe-ltr" : "stage-wipe-rtl"}`}
             >
               <Image
-                src={src}
-                alt={`${project.title} — screenshot ${i + 1} of ${slides.length}`}
+                src={slides[wiping]}
+                alt={`${project.title} — screenshot ${wiping + 1} of ${slides.length}`}
                 fill
                 sizes="(min-width: 1024px) 50vw, 100vw"
                 className="object-contain"
-                priority={i === 0}
               />
             </div>
-          ))}
+          )}
+          {wiping !== null && (
+            <span
+              key={`line-${tick}`}
+              aria-hidden="true"
+              className={`stage-scan-line ${dir === "ltr" ? "stage-scan-ltr" : "stage-scan-rtl"}`}
+            />
+          )}
           <span className="tilt-glare absolute inset-0" aria-hidden="true" />
           <span className="stage-scan-line" aria-hidden="true" />
         </div>
