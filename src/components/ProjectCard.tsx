@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, Github, Maximize2 } from "lucide-react";
+import { ArrowUpRight, ExternalLink, Github, Maximize2 } from "lucide-react";
 import { Project } from "@/lib/data";
 import { useLanguage } from "@/lib/language-context";
 import { toolLabelsAr } from "@/lib/data-ar";
@@ -178,9 +178,11 @@ export default function ProjectCard({
               href={project.githubUrl}
               target="_blank"
               rel="noreferrer"
-              className="focus-ring inline-flex items-center gap-1.5 text-sm text-ink-600 dark:text-ink-300"
+              aria-label={`${s.viewGithub} — ${project.title} (GitHub, opens in a new tab)`}
+              className="focus-ring group/gh inline-flex items-center gap-2 rounded-full border border-ink-200 px-4 py-2 text-sm font-medium text-ink-700 transition-all duration-300 hover:-translate-y-0.5 hover:border-accent-blue/60 hover:text-accent-blue hover:shadow-md dark:border-navy-border dark:text-ink-200 dark:hover:border-accent-cyan/60 dark:hover:text-accent-cyan"
             >
               <Github size={15} /> {s.viewGithub}
+              <ExternalLink size={12} className="opacity-50 transition-opacity group-hover/gh:opacity-100" />
             </a>
           ) : (
             <span className="inline-flex items-center gap-1.5 text-sm text-ink-400">
