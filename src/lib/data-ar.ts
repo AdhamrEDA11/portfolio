@@ -515,6 +515,11 @@ export const certificationsAr = [
     issuer: "IBM SkillsBuild",
     date: "صدرت أغسطس 2026",
     topics: ["تحليل البيانات", "تصور البيانات", "تنظيف البيانات"]
+  },
+  {
+    title: "تحضير البيانات للوحات Looker والتقارير",
+    issuer: "Google Cloud",
+    date: "صدرت نوفمبر 2026"
   }
 ];
 
