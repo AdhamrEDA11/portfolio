@@ -136,9 +136,7 @@ export default function FreelancePlatforms() {
 
           <ul
             ref={listRef}
-            className={`grid grid-cols-2 gap-3 transition-[padding] duration-700 sm:grid-cols-3 lg:grid-cols-5 ${
-              inAir ? "pt-[130px] pb-[130px] sm:pt-[150px] sm:pb-[150px]" : "mt-2"
-            }`}
+            className="mt-2 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5"
           >
             {platforms.map((p, i) => {
               const label = (platformsAr[i] as { name: string } | undefined)?.name ?? p.name;
