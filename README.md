@@ -27,7 +27,7 @@ Open http://localhost:3000.
 - All project metrics come directly from the provided dashboards — nothing was invented.
 - The contact form opens the visitor's email client (`mailto:`) since no backend/email service is connected yet. To wire up real submissions, add an API route or a service like Formspree/Resend and update `src/components/Contact.tsx`.
 - Update `siteUrl` in `src/app/layout.tsx`, `sitemap.ts`, and `robots.ts` once the site has a real domain.
-- Resume button currently links to `#` — replace `resumeUrl` in `src/lib/data.ts` with a hosted PDF link.
+- The resume button downloads `public/Adham_Reda_CV.pdf` (generated from `cv/Adham_Reda_CV.html`). Replace both to update the CV; `resumeUrl` and `cvUrl` in `src/lib/data.ts` point at it.
 
 ---
 
