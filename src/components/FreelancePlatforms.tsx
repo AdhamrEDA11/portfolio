@@ -10,9 +10,10 @@ const strings = {
   ar: { eyebrow: "منصات العمل الحر" }
 };
 
-const RADIUS = 100;
+const RADIUS = 118;
 const SWEEP = -230;
-const DURATION = 2100;
+const DURATION = 2200;
+const HOLD = 4000;
 
 export default function FreelancePlatforms() {
   const { lang } = useLanguage();
@@ -21,16 +22,18 @@ export default function FreelancePlatforms() {
   const stageRef = useRef<HTMLDivElement | null>(null);
   const chipRefs = useRef<(HTMLAnchorElement | null)[]>([]);
   const pausedRef = useRef(false);
+  const restartRef = useRef(false);
 
   useEffect(() => {
     const stage = stageRef.current;
     if (!stage) return;
 
+    const step = 360 / platforms.length;
     const place = (offset: number, progress: number) => {
       platforms.forEach((_, i) => {
         const el = chipRefs.current[i];
         if (!el) return;
-        const angle = ((i * 90 + offset) * Math.PI) / 180;
+        const angle = ((i * step + offset) * Math.PI) / 180;
         const x = Math.cos(angle) * RADIUS;
         const y = Math.sin(angle) * RADIUS;
         el.style.transform = `translate(-50%, -50%) translate(${x.toFixed(2)}px, ${y.toFixed(2)}px) scale(${(0.92 + 0.08 * progress).toFixed(3)})`;
@@ -48,37 +51,63 @@ export default function FreelancePlatforms() {
 
     place(SWEEP, 0);
 
-    let raf = 0;
-    let start = 0;
-    let pausedAt = 0;
-    let pausedTotal = 0;
     const ease = (t: number) => 1 - Math.pow(1 - t, 4);
+    let raf = 0;
+    let visible = false;
+    let phase: "sweep" | "hold" = "sweep";
+    let phaseStart = 0;
+    let last = 0;
 
-    const step = (now: number) => {
-      if (!start) start = now;
-      if (pausedRef.current) {
-        if (!pausedAt) pausedAt = now;
-        raf = requestAnimationFrame(step);
+    const frame = (now: number) => {
+      if (!visible) {
+        raf = 0;
         return;
       }
-      if (pausedAt) {
-        pausedTotal += now - pausedAt;
-        pausedAt = 0;
+      if (!phaseStart) {
+        phaseStart = now;
+        last = now;
       }
-      const t = Math.min(1, (now - start - pausedTotal) / DURATION);
-      const p = ease(t);
-      place(SWEEP * (1 - p), p);
-      if (t < 1) raf = requestAnimationFrame(step);
+      if (restartRef.current) {
+        restartRef.current = false;
+        phase = "sweep";
+        phaseStart = now;
+      }
+      if (pausedRef.current) {
+        // hold the current pose and shift the clock so nothing jumps on resume
+        phaseStart += now - last;
+        last = now;
+        raf = requestAnimationFrame(frame);
+        return;
+      }
+      last = now;
+      const elapsed = now - phaseStart;
+      if (phase === "sweep") {
+        const t = Math.min(1, elapsed / DURATION);
+        const p = ease(t);
+        place(SWEEP * (1 - p), p);
+        if (t >= 1) {
+          phase = "hold";
+          phaseStart = now;
+        }
+      } else {
+        place(0, 1);
+        if (elapsed >= HOLD) {
+          phase = "sweep";
+          phaseStart = now;
+        }
+      }
+      raf = requestAnimationFrame(frame);
     };
 
     const io = new IntersectionObserver(
       (entries) => {
-        if (entries[0].isIntersecting) {
-          io.disconnect();
-          raf = requestAnimationFrame(step);
+        visible = entries[0].isIntersecting;
+        if (visible) {
+          if (!phaseStart) phaseStart = 0;
+          if (!raf) raf = requestAnimationFrame(frame);
         }
       },
-      { threshold: 0.35 }
+      { threshold: 0.2 }
     );
     io.observe(stage);
 
@@ -139,17 +168,27 @@ export default function FreelancePlatforms() {
 
           <div
             ref={stageRef}
-            className="relative mx-auto mt-1 hidden h-[262px] w-[340px] sm:block"
-            onMouseEnter={() => void (pausedRef.current = true)}
-            onMouseLeave={() => void (pausedRef.current = false)}
+            className="relative mx-auto mt-1 hidden h-[300px] w-[380px] sm:block"
+            onPointerEnter={(e) => {
+              if (!(e.target as HTMLElement).closest("a")) restartRef.current = true;
+            }}
+            onPointerMove={(e) => {
+              pausedRef.current = !!(e.target as HTMLElement).closest("a");
+            }}
+            onPointerLeave={() => {
+              pausedRef.current = false;
+            }}
+            onClick={() => {
+              restartRef.current = true;
+            }}
           >
             <div
               aria-hidden="true"
-              className="absolute left-1/2 top-1/2 h-[200px] w-[200px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-ink-200/70 dark:border-white/10"
+              className="absolute left-1/2 top-1/2 h-[236px] w-[236px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-ink-200/70 dark:border-white/10"
             />
             <div
               aria-hidden="true"
-              className="absolute left-1/2 top-1/2 h-[262px] w-[262px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-dashed border-ink-200/50 dark:border-white/[0.06]"
+              className="absolute left-1/2 top-1/2 h-[300px] w-[300px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-dashed border-ink-200/50 dark:border-white/[0.06]"
             />
             <span
               aria-hidden="true"
@@ -162,7 +201,7 @@ export default function FreelancePlatforms() {
             {platforms.map((p, i) => chip(p, i, true))}
           </div>
 
-          <div className="mx-auto mt-5 grid max-w-[260px] grid-cols-2 place-items-center gap-2.5 sm:hidden">
+          <div className="mx-auto mt-5 grid max-w-[260px] grid-cols-2 place-items-center gap-2.5 [&>*:last-child]:col-span-2 sm:hidden">
             {platforms.map((p, i) => chip(p, i, false))}
           </div>
         </div>
