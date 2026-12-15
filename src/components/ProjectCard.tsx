@@ -56,6 +56,7 @@ export default function ProjectCard({
   const lineRef = useRef<HTMLSpanElement | null>(null);
   const dirRef = useRef<1 | -1>(1);
   const [revealed, setRevealed] = useState(false);
+  const [entranceDone, setEntranceDone] = useState(false);
   const [tilting, setTilting] = useState(false);
   const canTilt = useRef(false);
 
@@ -83,6 +84,13 @@ export default function ProjectCard({
   }, []);
 
   useEffect(() => () => cancelAnimationFrame(raf.current), []);
+
+  // The entrance animation owns the line for its first second; after that the walk does.
+  useEffect(() => {
+    if (!revealed) return;
+    const t = setTimeout(() => setEntranceDone(true), 1200);
+    return () => clearTimeout(t);
+  }, [revealed]);
 
   // The card walks through the project's real screenshots: overview, then detail, then proof.
   const slides = project.gallery && project.gallery.length > 1 ? project.gallery.map((g) => g.src) : [project.image];
@@ -219,6 +227,16 @@ export default function ProjectCard({
             revealed ? "stage-in" : "stage-hidden"
           }`}
         >
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-0">
+            <Image
+              src={slides[(current + 1) % slides.length]}
+              alt=""
+              fill
+              sizes="(min-width: 1024px) 50vw, 100vw"
+              className="object-contain"
+              loading="eager"
+            />
+          </div>
           <div className="absolute inset-0">
             <Image
               src={slides[base]}
@@ -237,12 +255,16 @@ export default function ProjectCard({
                 fill
                 sizes="(min-width: 1024px) 50vw, 100vw"
                 className="object-contain"
+                loading="eager"
               />
             </div>
           )}
-          {wiping !== null && <span ref={lineRef} aria-hidden="true" className="stage-scan-line" />}
+          <span
+            ref={lineRef}
+            aria-hidden="true"
+            className={`stage-scan-line${revealed && !entranceDone ? " stage-scan-run" : ""}`}
+          />
           <span className="tilt-glare absolute inset-0" aria-hidden="true" />
-          <span className="stage-scan-line" aria-hidden="true" />
         </div>
         <span className="absolute bottom-3 right-3 z-20 flex items-center gap-1.5 rounded-md bg-black/60 px-2.5 py-1.5 text-[11px] text-white opacity-0 backdrop-blur-sm transition-opacity group-hover:opacity-100">
           <Maximize2 size={12} /> {s.viewFull}
