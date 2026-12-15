@@ -151,6 +151,43 @@ body {
   animation: stage-scan 1.1s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+
+/* freelance platform cards: a light that crosses the card on hover, and the brand
+   colour as the only accent. Nothing on the card moves under the pointer. */
+.platform-sheen {
+  background: linear-gradient(
+    115deg,
+    transparent 35%,
+    color-mix(in srgb, var(--accent) 18%, transparent) 50%,
+    transparent 65%
+  );
+  transform: translateX(-120%);
+  opacity: 0;
+}
+.platform-card:hover .platform-sheen,
+.platform-card:focus-visible .platform-sheen {
+  animation: platform-sheen 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes platform-sheen {
+  0% {
+    transform: translateX(-120%);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateX(120%);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .platform-card:hover .platform-sheen,
+  .platform-card:focus-visible .platform-sheen {
+    animation: none;
+  }
+  .platform-card:hover {
+    transform: none;
+  }
+}
+
 /* the card's gallery sweep: the line crosses, the next screenshot is revealed behind it,
    and the next sweep comes back the other way */
 .stage-wipe-ltr {
