@@ -15,6 +15,7 @@ const strings = {
 };
 
 const MAX_TILT = 6;
+const SLIDE_MS = 5500;
 
 export default function ProjectCard({
   project,
@@ -60,6 +61,44 @@ export default function ProjectCard({
   }, []);
 
   useEffect(() => () => cancelAnimationFrame(raf.current), []);
+
+  // The card walks through the project's real screenshots: overview, then detail, then proof.
+  const slides = project.gallery && project.gallery.length > 1 ? project.gallery.map((g) => g.src) : [project.image];
+  const slideKey = slides.join("|");
+  const [slide, setSlide] = useState(0);
+
+  useEffect(() => {
+    setSlide(0);
+    if (slides.length < 2) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const el = stageRef.current;
+    if (!el) return;
+    let timer: ReturnType<typeof setInterval> | undefined;
+    const start = () => {
+      if (timer === undefined) {
+        timer = setInterval(() => setSlide((i) => (i + 1) % slides.length), SLIDE_MS);
+      }
+    };
+    const stop = () => {
+      if (timer !== undefined) {
+        clearInterval(timer);
+        timer = undefined;
+      }
+    };
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries[0].isIntersecting) start();
+        else stop();
+      },
+      { threshold: 0.25 }
+    );
+    io.observe(el);
+    return () => {
+      io.disconnect();
+      stop();
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [slideKey]);
 
   const onCardMove = (e: React.PointerEvent<HTMLElement>) => {
     if (!canTilt.current || !cardRef.current) return;
@@ -119,13 +158,24 @@ export default function ProjectCard({
             revealed ? "stage-in" : "stage-hidden"
           }`}
         >
-          <Image
-            src={project.image}
-            alt={`${project.title} dashboard screenshot`}
-            fill
-            sizes="(min-width: 1024px) 50vw, 100vw"
-            className="object-contain"
-          />
+          {slides.map((src, i) => (
+            <div
+              key={src}
+              aria-hidden={i === slide ? undefined : true}
+              className={`absolute inset-0 transition-opacity duration-[900ms] ease-in-out ${
+                i === slide ? "opacity-100" : "opacity-0"
+              }`}
+            >
+              <Image
+                src={src}
+                alt={`${project.title} — screenshot ${i + 1} of ${slides.length}`}
+                fill
+                sizes="(min-width: 1024px) 50vw, 100vw"
+                className="object-contain"
+                priority={i === 0}
+              />
+            </div>
+          ))}
           <span className="tilt-glare absolute inset-0" aria-hidden="true" />
           <span className="stage-scan-line" aria-hidden="true" />
         </div>
