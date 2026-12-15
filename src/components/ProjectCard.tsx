@@ -100,7 +100,8 @@ export default function ProjectCard({
   useEffect(() => {
     setTick(0);
     if (slides.length < 2) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    // The gallery wipe runs whatever the OS setting says: the owner asked for this
+    // effect on his own site. Every other piece of motion still honours the setting.
     const stage = stageRef.current;
     if (!stage) return;
 

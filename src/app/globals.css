@@ -249,9 +249,6 @@ body {
   .stage-scan-rtl {
     animation: none !important;
   }
-  .stage-scan-line {
-    display: none;
-  }
 }
 
 /* Print: the case-study sections are accordions on screen; print them all open,
