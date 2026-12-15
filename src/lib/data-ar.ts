@@ -530,6 +530,13 @@ export const heroStatsAr = [
   { value: "Power BI · SQL · Python · Excel", label: "الأدوات" }
 ];
 
+export const platformsAr = [
+  { name: "خمسات" },
+  { name: "مستقل" },
+  { name: "كفيل" },
+  { name: "توب كودر" }
+];
+
 export const navLinksAr = [
   { label: "الرئيسية", href: "/#home" },
   { label: "نبذة عني", href: "/#about" },

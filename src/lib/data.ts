@@ -1,6 +1,6 @@
 export const profile = {
   name: "Adham Reda",
-  fullName: "Adham Reda Gazi Shapaan",
+  fullName: "Adham Reda Ghazi Shaaban",
   title: "Data Analyst",
   location: "El Mansoura, Dakahlia, Egypt",
   email: "adhashmax@gmail.com",
@@ -672,6 +672,41 @@ export const heroStats = [
   { value: "4", label: "Core Analytics Tools" },
   { value: String(certifications.length), label: "Certifications Earned" },
   { value: "Power BI · SQL · Python · Excel", label: "Toolkit" }
+];
+
+export const platforms = [
+  {
+    name: "Khamsat",
+    href: "https://khamsat.com/user/adham_reda77",
+    logo: "/images/freelance/khamsat.svg",
+    width: 955,
+    height: 200,
+    accent: "#efa810"
+  },
+  {
+    name: "Mostaql",
+    href: "https://mostaql.com/u/Adham_re77",
+    logo: "/images/freelance/mostaql.svg",
+    width: 414,
+    height: 122,
+    accent: "#2386c8"
+  },
+  {
+    name: "Kafiil",
+    href: "https://kafiil.com/u/adham_reda3",
+    logo: "/images/freelance/kafiil.svg",
+    width: 1024,
+    height: 294,
+    accent: "#1dbf73"
+  },
+  {
+    name: "Topcoder",
+    href: "https://www.topcoder.com/members/adhamre757",
+    logo: "/images/freelance/topcoder.svg",
+    width: 202,
+    height: 64,
+    accent: "#2BA9E0"
+  }
 ];
 
 export const navLinks = [
