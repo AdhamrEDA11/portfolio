@@ -154,13 +154,14 @@ export default function FreelancePlatforms() {
             </h2>
             <span aria-hidden="true" className="h-px flex-1 bg-ink-100 dark:bg-navy-border" />
           </div>
-          <p className="mx-auto mt-4 max-w-md whitespace-pre-line text-center text-sm leading-relaxed text-ink-500 dark:text-ink-400">
+          <p id="platforms-desc" className="sr-only">
             {s.lead}
           </p>
 
           <ul
             ref={listRef}
-            className="mt-2 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5"
+            aria-describedby="platforms-desc"
+            className="mt-9 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5"
           >
             {platforms.map((p, i) => {
               const label = (platformsAr[i] as { name: string } | undefined)?.name ?? p.name;
