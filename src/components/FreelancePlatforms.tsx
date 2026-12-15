@@ -9,12 +9,14 @@ const strings = {
   en: {
     eyebrow: "Freelance platforms",
     lead: "Five platforms where I take on client work. Each mark opens my public profile there.",
-    open: "Open profile"
+    open: "Open profile",
+    newTab: "opens in a new tab"
   },
   ar: {
     eyebrow: "منصات العمل الحر",
     lead: "خمس منصات أعمل عليها مع العملاء. كل علامة تفتح ملفي العام على المنصة.",
-    open: "افتح الملف"
+    open: "افتح الملف",
+    newTab: "يُفتح في تبويب جديد"
   }
 };
 
@@ -50,7 +52,7 @@ export default function FreelancePlatforms() {
                     href={p.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label={`${p.name} — ${s.open} (opens in a new tab)`}
+                    aria-label={`${p.name} — ${s.open} (${s.newTab})`}
                     style={{ "--accent": p.accent } as React.CSSProperties}
                     className="platform-card focus-ring group relative flex h-full min-h-[112px] flex-col items-center justify-center gap-2.5 overflow-hidden rounded-xl border border-ink-100 bg-white px-3 py-5 text-center shadow-card transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-1 hover:border-[color:var(--accent)] hover:shadow-xl dark:border-navy-border dark:bg-navy-850 dark:shadow-card-dark"
                   >
