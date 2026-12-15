@@ -20,7 +20,9 @@ export default function RotatingTypewriter({
   className?: string;
 }) {
   const [wordIndex, setWordIndex] = useState(0);
-  const [charCount, setCharCount] = useState(0);
+  // The first word is in the HTML so the headline is never empty for a crawler,
+  // a link preview or a visitor without JS; the rotation takes over once it runs.
+  const [charCount, setCharCount] = useState(() => (words[0] ?? "").length);
   const [deleting, setDeleting] = useState(false);
   const timeoutRef = useRef<ReturnType<typeof setTimeout>>();
 
