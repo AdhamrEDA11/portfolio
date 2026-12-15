@@ -8,6 +8,7 @@ export type ProjectAr = {
   description: string;
   datasetScale: string;
   keyResultLabel: string;
+  gallery?: { src: string; caption: string }[];
   insights: Insight[];
   workflow: { group: string; items: string[] }[];
   caseStudy: CaseStudySection[];
@@ -24,6 +25,17 @@ export const projectsAr: ProjectAr[] = [
       "بُني المشروع كعمل جماعي ضمن برنامج DEPI: 13 ملفًا مصدريًا، ثمانية ملفات بيانات من الجهات الثلاثة وخمسة ملخصات تربة، من FAOSTAT والبنك الدولي وبيانات MERRA-2 التابعة لناسا، عبر مراحل فحص وتنظيف، وبناء نموذج نجمي من تسعة جداول في SQL Server، ثم تقرير Power BI تفاعلي من 7 صفحات بمقاييس DAX مخصصة يضيف إلى نموذجه جدولًا عاشرًا لخصائص التربة، بُني داخل Power BI من ملفات التربة الخمسة.",
     datasetScale: "10 جداول في نموذج التقرير (9 في SQL Server + خصائص التربة في Power Query) · 83,235 صفًا في جداول الحقائق · 235,532 صفًا في جداول الهبوط كما وصلت",
     keyResultLabel: "نمو الإنتاج",
+    gallery: [
+      { src: "/images/agritech-gallery/main-landing.png", caption: "صفحة الغلاف — الصفحات التحليلية الست وأهم مؤشرات الأداء" },
+      { src: "/images/agritech-gallery/overview.png", caption: "نظرة عامة — الإنتاج، المساحة المحصودة، الإنتاجية، الري والسكان" },
+      { src: "/images/agritech-gallery/production-crops.png", caption: "الإنتاج والمحاصيل — الإنتاجية وأعلى المحاصيل والتغير سنة بعد سنة" },
+      { src: "/images/agritech-gallery/irrigation-water.png", caption: "الري والمياه — الأراضي المجهزة مقابل المروية فعليًا ونسبة الاستغلال" },
+      { src: "/images/agritech-gallery/climate-agriculture.png", caption: "أثر المناخ على الزراعة — الأمطار والحرارة والموسمية" },
+      { src: "/images/agritech-gallery/sustainability-food-security.png", caption: "الاستدامة والأمن الغذائي — ثاني أكسيد الكربون والسماد والسكان والإنتاج للفرد" },
+      { src: "/images/agritech-gallery/soil-natural-resources.png", caption: "التربة والموارد الطبيعية — الكربون العضوي ودرجة الحموضة والأراضي الصالحة للزراعة" },
+      { src: "/images/agritech-gallery/powerbi-data-model.png", caption: "نموذج بيانات Power BI — أربعة جداول حقائق حول خمسة أبعاد" },
+      { src: "/images/agritech-gallery/sql-server-diagram.png", caption: "مخطط قاعدة بيانات SQL Server — النموذج النجمي بالمفاتيح الأساسية والأجنبية" },
+    ],
     insights: [
       { label: "الإنتاج", value: "64.57M ← 98.02M طن" },
       { label: "المساحة المحصودة", value: "+28.7%" },
@@ -63,6 +75,19 @@ export const projectsAr: ProjectAr[] = [
       "بناء خط العمل الكامل في SQL Server: تنظيف البيانات الخام وتوحيد صيغها، ثم نمذجة جداول الحقائق والأبعاد مع جدول تقويم، وتسليم تقرير Power BI تفاعلي من 8 صفحات، سبع صفحات تحليلية وصفحة رئيسية، بمقاييس DAX مخصصة.",
     datasetScale: "12 جدولًا في SQL Server · 50 ألف طلب",
     keyResultLabel: "إجمالي الإيرادات",
+    gallery: [
+      { src: "/images/blinkit-gallery/overview.png", caption: "نظرة عامة — الإيرادات والطلبات والعملاء وحالة التوصيل في شاشة واحدة" },
+      { src: "/images/blinkit-gallery/orders.png", caption: "تحليل الطلبات — طرق الدفع وفئات قيمة الطلب والطلب على مدار اليوم" },
+      { src: "/images/blinkit-gallery/customers.png", caption: "تحليل العملاء — الاحتفاظ والتقسيمات والتقييمات والمشاعر" },
+      { src: "/images/blinkit-gallery/products.png", caption: "تحليل المنتجات — مزيج الفئات وأعلى المنتجات والهامش" },
+      { src: "/images/blinkit-gallery/delivery.png", caption: "تحليل التوصيل — نسبة التسليم في الموعد والتأخيرات وتفاصيل العمليات" },
+      { src: "/images/blinkit-gallery/inventory.png", caption: "تحليل المخزون — الوارد والتالف وتوزيعه على الفئات" },
+      { src: "/images/blinkit-gallery/marketing.png", caption: "أداء التسويق — الإنفاق والتحويلات وعائد كل قناة والحملات" },
+      { src: "/images/blinkit-gallery/data-model.png", caption: "نموذج بيانات Power BI — العلاقات بين جداول الحقائق والأبعاد والتقويم" },
+      { src: "/images/blinkit-gallery/sql-server-diagram.png", caption: "مخطط قاعدة بيانات SQL Server لقاعدة blinkit_depi" },
+      { src: "/images/blinkit-gallery/tsql-script.png", caption: "سكربت T-SQL أثناء العمل — ربط وتجميع وبناء جدول مرجعي" },
+      { src: "/images/blinkit-gallery/landing-page.png", caption: "صفحة الغلاف مع تنقل بين الصفحات الثماني" },
+    ],
     insights: [
       { label: "إجمالي الإيرادات", value: "$232M" },
       { label: "إجمالي الطلبات", value: "50K" },
@@ -103,6 +128,14 @@ export const projectsAr: ProjectAr[] = [
       "تصميم حل Power BI متكامل من الألف إلى الياء — نموذج بيانات نجمي، و19 مقياس DAX تشغّل الصفحات من جدول يضم 28 مقياسًا، وثيم داكن مصمم خصيصًا، وتقرير تفاعلي من 5 صفحات — لتتبع 30.09 مليون دولار من المبيعات عبر المنتجات والمناطق وعمليات الطلبات.",
     datasetScale: "1,465 طلب · 85,866 وحدة · 250 منتج",
     keyResultLabel: "إجمالي المبيعات",
+    gallery: [
+      { src: "/images/salesdepi/overview.png", caption: "نظرة عامة — مؤشرات الشركة كلها في شاشة واحدة" },
+      { src: "/images/salesdepi/sales-analysis.png", caption: "تحليل المبيعات — الاتجاه والمبيعات منذ بداية العام والربع والنمو مقابل العام الماضي" },
+      { src: "/images/salesdepi/product-performance.png", caption: "أداء المنتجات — الفئة والفئة الفرعية وأفضل عشرة منتجات" },
+      { src: "/images/salesdepi/territory-performance.png", caption: "أداء المناطق — خريطة المناطق وأفضل المناطق" },
+      { src: "/images/salesdepi/orders-operations.png", caption: "الطلبات والعمليات — حالة التنفيذ وأداء التوصيل" },
+      { src: "/images/salesdepi/data-model.png", caption: "نموذج نجمي مع جدول مستقل لمقاييس DAX" },
+    ],
     insights: [
       { label: "إجمالي المبيعات", value: "$30.09M" },
       { label: "إجمالي الطلبات", value: "1,465" },
@@ -143,6 +176,12 @@ export const projectsAr: ProjectAr[] = [
       "بناء تطبيق Streamlit لتنظيف البيانات بشكل تفاعلي وموثّق مقابل قاعدة بيانات SQL Server، ثم نمذجة البيانات النظيفة في Power BI لتحليل 12 سنة من سجلات الحجز المولّدة بتواريخ إطلاق تمتد من 2024 إلى 2035.",
     datasetScale: "9.02K حجز بعد التنظيف",
     keyResultLabel: "إجمالي الإيرادات",
+    gallery: [
+      { src: "/images/spacetourism-gallery/powerbi-dashboard.png", caption: "لوحة Power BI — الإيرادات والحجوزات وأداء مزوّدي الإطلاق" },
+      { src: "/images/spacetourism-gallery/notebook-raw-data.png", caption: "بيانات الحجوزات الخام مسحوبة من SQL Server عبر SQLAlchemy" },
+      { src: "/images/spacetourism-gallery/notebook-distributions.png", caption: "توزيع المتغيرات الرقمية قبل التنظيف" },
+      { src: "/images/spacetourism-gallery/notebook-eda-functions.png", caption: "دوال تحليل استكشافي وكشف القيم الشاذة قابلة لإعادة الاستخدام" },
+    ],
     insights: [
       { label: "إجمالي الإيرادات", value: "$306.09B" },
       { label: "الحجوزات المحللة", value: "9.02K" },
@@ -242,6 +281,12 @@ export const projectsAr: ProjectAr[] = [
       "نمذجة هيكل بيانات علائقي في Power BI ودمج SQL Server مع Power BI لتحليل عمليات الخدمة والإيرادات والأداء.",
     datasetScale: "4 مناطق · 5 أقسام",
     keyResultLabel: "إجمالي الإيرادات",
+    gallery: [
+      { src: "/images/services-branch-gallery/01-dashboard.png", caption: "تقرير من صفحة واحدة: أربع بطاقات وأربع رسوم على 217 ألف ساعة مفوترة" },
+      { src: "/images/services-branch-gallery/03-service-rows.png", caption: "عشرة صفوف خدمة، الأعمدة التي بُني عليها النموذج" },
+      { src: "/images/services-branch-gallery/04-sql-server-diagram.png", caption: "الجدولان والعلاقة بينهما في SQL Server" },
+      { src: "/images/services-branch-gallery/05-powerbi-model.png", caption: "النموذج كما يراه Power BI، مع جدول التاريخ والمقاييس" },
+    ],
     insights: [
       { label: "إجمالي الإيرادات", value: "$195.3M" },
       { label: "إجمالي ساعات الخدمة", value: "217K" },
@@ -276,6 +321,14 @@ export const projectsAr: ProjectAr[] = [
       "بناء خط معالجة بيانات كائني التوجه (OOP) في Python — تحميل، تنظيف، هندسة خصائص، تحليل استكشافي، وتقرير KPI تلقائي — إلى جانب لوحة بيانات تفاعلية في Excel لتحليل 9,994 سطر طلب تجزئة.",
     datasetScale: "9,994 سطر طلب · 5,009 طلب",
     keyResultLabel: "إجمالي المبيعات",
+    gallery: [
+      { src: "/images/superstore-gallery/excel-dashboard.png", caption: "لوحة Excel — أداء المبيعات والربح مع مقسّمات" },
+      { src: "/images/superstore-gallery/notebook-raw-data.png", caption: "دفتر Python — بنية البيانات الخام والإحصاءات الوصفية" },
+      { src: "/images/superstore-gallery/notebook-eda-classes.png", caption: "خط تحليل استكشافي بالكائنات (FeatureEngineer وEDAAnalyzer)" },
+      { src: "/images/superstore-gallery/notebook-boxplot-chart.png", caption: "توزيع الربح حسب الفئة (مخطط صندوقي يراعي القيم الشاذة)" },
+      { src: "/images/superstore-gallery/notebook-scatter-chart.png", caption: "المبيعات مقابل الربح حسب الفئة بعد تحديد القيم الشاذة" },
+      { src: "/images/superstore-gallery/cleaned-dataset-excel.png", caption: "البيانات بعد هندسة الميزات مصدّرة من خط الأنابيب" },
+    ],
     insights: [
       { label: "سطور الطلبات", value: "9,994" },
       { label: "إجمالي المبيعات", value: "$2.29M" },
@@ -313,6 +366,14 @@ export const projectsAr: ProjectAr[] = [
       "تصميم مستودع بيانات بنموذج نجمي (Star Schema) في SQL Server لبيانات Central Superstore، بجداول حقائق وأبعاد، وإزالة تكرار، ومفاتيح بديلة، وفهرسة، وViews لمؤشرات الأداء، وإجراءات مخزّنة لإعادة استخدام التقارير.",
     datasetScale: "2,323 سطر طلب · 1,175 طلب · 629 عميل",
     keyResultLabel: "إجمالي المبيعات",
+    gallery: [
+      { src: "/images/centralsuperstore-gallery/star-schema.png", caption: "نموذج نجمي — جدول FactSales مرتبط بخمسة جداول أبعاد" },
+      { src: "/images/centralsuperstore-gallery/ddl-dimensions.png", caption: "تعريف جداول التاريخ والعميل والموقع والمنتج" },
+      { src: "/images/centralsuperstore-gallery/deduplication.png", caption: "إزالة تكرار دفاعية بـ ROW_NUMBER() قبل تحميل الأبعاد" },
+      { src: "/images/centralsuperstore-gallery/fact-load-indexing.png", caption: "تحميل جدول الحقائق بربط عدة جداول، وفهارس لسرعة الاستعلام" },
+      { src: "/images/centralsuperstore-gallery/window-functions.png", caption: "اتجاه المبيعات الشهري مع مجموع تراكمي بدوال النافذة" },
+      { src: "/images/centralsuperstore-gallery/stored-procedures.png", caption: "إجراءات مخزّنة لاستعلامات مؤشرات قابلة لإعادة الاستخدام" },
+    ],
     insights: [
       { label: "إجمالي المبيعات", value: "$501.2K" },
       { label: "إجمالي الأرباح", value: "$39.7K" },
@@ -350,6 +411,11 @@ export const projectsAr: ProjectAr[] = [
       "مصنف Excel واحد على 1,000 سجل سيارة: ستة جداول عمل، و1,788 معادلة، وجدول محوري، و36 رسمًا بيانيًا تجيب عن المخزون والمبيعات والأرباح والوحدات الراكدة.",
     datasetScale: "1,000 سيارة · 24 حقلًا · موديلات 2019–2025",
     keyResultLabel: "إيراد الوحدات المباعة",
+    gallery: [
+      { src: "/images/car-inventory-dashboard.png", caption: "صفحة اللوحة: مؤشرات وأداء العلامات وتوزيع المناطق واتجاهات البيع" },
+      { src: "/images/car-inventory-gallery/key-metrics.png", caption: "المؤشرات الأساسية ودليل ملف العمل: 1,000 سيارة، 575 مبيعة، وإيراد 27,365,500 دولار بربح 9,127,800 دولار" },
+      { src: "/images/car-inventory-gallery/pivot.png", caption: "الجدول المحوري وراء اللوحة، حسب العلامة والحالة" },
+    ],
     insights: [
       { label: "السيارات", value: "1,000" },
       { label: "المباعة", value: "575" },
