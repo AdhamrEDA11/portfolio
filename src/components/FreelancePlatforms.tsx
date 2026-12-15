@@ -36,6 +36,18 @@ export default function FreelancePlatforms() {
   const [inAir, setInAir] = useState(false);
   const startedRef = useRef(false);
 
+  // A finger or pointer on a card while the entrance is still running: finish it
+  // immediately and let the touch be the click the visitor meant to make.
+  const settleNow = () => {
+    cardRefs.current.forEach((el) => {
+      if (!el) return;
+      el.style.transition = "";
+      el.style.transform = "";
+    });
+    setPhase("rest");
+    setInAir(false);
+  };
+
   useEffect(() => {
     const list = listRef.current;
     if (!list) return;
@@ -49,7 +61,7 @@ export default function FreelancePlatforms() {
         setPhase("orbit");
         setInAir(true);
       },
-      { threshold: 0.45 }
+      { threshold: 0.33 }
     );
     io.observe(list);
     return () => io.disconnect();
@@ -148,12 +160,9 @@ export default function FreelancePlatforms() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`${p.name} — ${s.open} (${s.newTab})`}
-                    aria-disabled={inAir || undefined}
-                    tabIndex={inAir ? -1 : undefined}
+                    onPointerDown={inAir ? settleNow : undefined}
                     style={{ "--accent": p.accent } as React.CSSProperties}
-                    className={`platform-card focus-ring group relative flex h-full min-h-[112px] flex-col items-center justify-center gap-2.5 overflow-hidden rounded-xl border border-ink-100 bg-white px-3 py-5 text-center shadow-card transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-1 hover:border-[color:var(--accent)] hover:shadow-xl dark:border-navy-border dark:bg-navy-850 dark:shadow-card-dark ${
-                      inAir ? "pointer-events-none" : ""
-                    }`}
+                    className="platform-card focus-ring group relative flex h-full min-h-[112px] flex-col items-center justify-center gap-2.5 overflow-hidden rounded-xl border border-ink-100 bg-white px-3 py-5 text-center shadow-card transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-1 hover:border-[color:var(--accent)] hover:shadow-xl dark:border-navy-border dark:bg-navy-850 dark:shadow-card-dark"
                   >
                     <span aria-hidden="true" className="platform-sheen pointer-events-none absolute inset-0" />
                     <span
