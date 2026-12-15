@@ -607,6 +607,7 @@ export const platformsAr = [
   { name: "خمسات" },
   { name: "مستقل" },
   { name: "كفيل" },
+  { name: "نفذلي" },
   { name: "توب كودر" }
 ];
 

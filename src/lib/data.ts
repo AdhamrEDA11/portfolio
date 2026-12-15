@@ -700,6 +700,14 @@ export const platforms = [
     accent: "#1dbf73"
   },
   {
+    name: "Nafezly",
+    href: "https://nafezly.com/u/adham_reda77",
+    logo: "/images/freelance/nafezly.svg",
+    width: 269,
+    height: 95,
+    accent: "#0194fe"
+  },
+  {
     name: "Topcoder",
     href: "https://www.topcoder.com/members/adhamre757",
     logo: "/images/freelance/topcoder.svg",
