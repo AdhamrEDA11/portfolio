@@ -13,10 +13,10 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   const [theme, setTheme] = useState<Theme>("dark");
 
   useEffect(() => {
-    const stored = window.localStorage.getItem("theme") as Theme | null;
-    const initial = stored ?? "dark";
+    // The <head> script has already put the right class on <html> before the first
+    // paint; this only keeps the React state in step with it.
+    const initial: Theme = document.documentElement.classList.contains("dark") ? "dark" : "light";
     setTheme(initial);
-    document.documentElement.classList.toggle("dark", initial === "dark");
   }, []);
 
   const toggleTheme = () => {

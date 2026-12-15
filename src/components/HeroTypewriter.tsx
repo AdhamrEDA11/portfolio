@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 
 type Segment = { text: string; className?: string };
 type CharItem = { ch: string; line: number; className?: string };
@@ -32,7 +32,7 @@ export default function HeroTypewriter({
   const total = items.length;
 
   const containerRef = useRef<HTMLSpanElement>(null);
-  const [revealed, setRevealed] = useState(0);
+  const [revealed, setRevealed] = useState(total);
   const [typing, setTyping] = useState(false);
   const hasPlayedRef = useRef(false);
   const intervalRef = useRef<ReturnType<typeof setInterval>>();
@@ -55,6 +55,10 @@ export default function HeroTypewriter({
   };
 
   useEffect(() => {
+    // Crawlers and link previews get the finished headline from the HTML; the typing
+    // effect only starts once we know we are in a browser that can run it.
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    setRevealed(0);
     const observer = new IntersectionObserver(
       (entries) => {
         if (!entries[0].isIntersecting || hasPlayedRef.current) return;
@@ -78,43 +82,30 @@ export default function HeroTypewriter({
     play();
   };
 
-  // Group visible characters into minimal spans, inserting <br /> on line change.
-  const visible = items.slice(0, revealed);
+  // Every character is in the markup so the headline is never empty in the HTML;
+  // the ones the typewriter has not reached yet are only hidden.
   const nodes: React.ReactNode[] = [];
   let currentLine = -1;
-  let buffer = "";
-  let bufferClass: string | undefined;
-  let key = 0;
-
-  const flush = () => {
-    if (buffer) {
-      nodes.push(
-        <span key={key++} className={bufferClass}>
-          {buffer}
-        </span>
-      );
-      buffer = "";
-    }
-  };
-
-  visible.forEach((item) => {
+  items.forEach((item, i) => {
     if (item.line !== currentLine) {
-      flush();
-      if (currentLine !== -1) nodes.push(<br key={`br-${key++}`} />);
+      if (currentLine !== -1) nodes.push(<br key={`br-${i}`} />);
       currentLine = item.line;
     }
-    if (item.className !== bufferClass) {
-      flush();
-      bufferClass = item.className;
-    }
-    buffer += item.ch;
+    nodes.push(
+      <span
+        key={i}
+        className={item.className}
+        style={i < revealed ? undefined : { visibility: "hidden" }}
+      >
+        {item.ch}
+      </span>
+    );
   });
-  flush();
 
   return (
     <span ref={containerRef} onMouseEnter={handleReplay} className="cursor-default">
       {nodes}
-      {(typing || revealed < total) && (
+      {typing && (
         <span
           className="ml-1 inline-block w-[3px] -translate-y-[3px] animate-pulse bg-current align-middle"
           style={{ height: "0.8em" }}

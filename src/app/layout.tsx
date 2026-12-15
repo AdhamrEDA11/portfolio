@@ -5,6 +5,7 @@ import { ThemeProvider } from "@/lib/theme-context";
 import { LanguageProvider } from "@/lib/language-context";
 import ScrollProgress from "@/components/ScrollProgress";
 import BackToTop from "@/components/BackToTop";
+import SkipLink from "@/components/SkipLink";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-body", display: "swap" });
 const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-display", display: "swap" });
@@ -38,16 +39,20 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${inter.variable} ${jakarta.variable} ${mono.variable}`} suppressHydrationWarning>
+      <head>
+        {/* Runs before the first paint: the page opens in the theme it will keep. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "(function(){try{var t=localStorage.getItem('theme');var d=t==='light'?'light':'dark';var r=document.documentElement;r.classList.toggle('dark',d==='dark');r.style.colorScheme=d;}catch(e){var r=document.documentElement;r.classList.add('dark');r.style.colorScheme='dark';}})();"
+          }}
+        />
+      </head>
       <body className="font-body antialiased">
         <ThemeProvider>
           <LanguageProvider>
             <ScrollProgress />
-            <a
-              href="#main"
-              className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:rounded-md focus:bg-accent-blue focus:px-4 focus:py-2 focus:text-white"
-            >
-              Skip to content
-            </a>
+            <SkipLink />
             {children}
             <BackToTop />
           </LanguageProvider>
