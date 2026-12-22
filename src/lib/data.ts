@@ -34,6 +34,7 @@ export type Project = {
   gallery?: { src: string; caption: string }[];
   galleryAspect?: string;
   cardImages?: string[];
+  cardFocus?: string;
   insights: Insight[];
   workflow: { group: string; items: string[] }[];
   caseStudy: CaseStudySection[];
@@ -57,6 +58,7 @@ export const projects: Project[] = [
     keyResultValue: "£741,921",
     image: "/images/rail-gallery/executive-overview.png",
     galleryAspect: "2/1",
+    cardFocus: "left top",
     cardImages: [
       "/images/rail-gallery/card-home.png",
       "/images/rail-gallery/card-executive-overview.png",
@@ -188,6 +190,7 @@ export const projects: Project[] = [
     keyResultLabel: "Production Growth",
     keyResultValue: "+51.8%",
     image: "/images/agritech-gallery/overview.png",
+    cardFocus: "right center",
     gallery: [
       { src: "/images/agritech-gallery/main-landing.png", caption: "Report landing page — the 6 analysis pages and headline KPIs" },
       { src: "/images/agritech-gallery/overview.png", caption: "Overview — production, harvested area, yield, irrigation and population" },
@@ -243,6 +246,7 @@ export const projects: Project[] = [
     keyResultLabel: "Total Revenue",
     keyResultValue: "$232M",
     image: "/images/blinkit-gallery/overview.png",
+    cardFocus: "left top",
     gallery: [
       { src: "/images/blinkit-gallery/overview.png", caption: "Overview — revenue, orders, customers and delivery status at a glance" },
       { src: "/images/blinkit-gallery/orders.png", caption: "Orders Analytics — payment mix, order value bands and hourly demand" },

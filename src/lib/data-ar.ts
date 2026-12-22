@@ -11,6 +11,7 @@ export type ProjectAr = {
   gallery?: { src: string; caption: string }[];
   galleryAspect?: string;
   cardImages?: string[];
+  cardFocus?: string;
   insights: Insight[];
   workflow: { group: string; items: string[] }[];
   caseStudy: CaseStudySection[];
