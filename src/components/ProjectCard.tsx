@@ -101,11 +101,6 @@ export default function ProjectCard({
       : project.gallery && project.gallery.length > 1
         ? project.gallery.map((g) => g.src)
         : [project.image];
-  // Every card's cover fills its column top to bottom, flush with the card's bottom edge.
-  // The page is cropped to the column, anchored on the part of the cover that carries the
-  // title and the numbers (cardFocus), so nothing reads as an accidental cut. On a phone the
-  // column is short and full width, so the whole page is shown instead of cropped.
-  const fitClass = "object-contain lg:object-cover";
   const slideKey = slides.join("|");
   const [tick, setTick] = useState(0);
 
@@ -220,7 +215,7 @@ export default function ProjectCard({
     <article
       ref={cardRef}
       onPointerMove={onCardMove}
-      className="card-live group relative grid gap-6 overflow-hidden rounded-2xl border border-ink-100 bg-white shadow-card transition-[border-color,box-shadow] duration-300 hover:border-accent-blue/40 hover:shadow-xl dark:border-navy-border dark:bg-navy-850 dark:shadow-card-dark lg:min-h-[656px] lg:grid-cols-2 lg:gap-0"
+      className="card-live group relative grid gap-6 overflow-hidden rounded-2xl border border-ink-100 bg-white shadow-card transition-[border-color,box-shadow] duration-300 hover:border-accent-blue/40 hover:shadow-xl dark:border-navy-border dark:bg-navy-850 dark:shadow-card-dark lg:grid-cols-2 lg:gap-0"
     >
       <div className="card-spotlight absolute inset-0 z-0" aria-hidden="true" />
 
@@ -230,7 +225,7 @@ export default function ProjectCard({
         onPointerMove={onStageMove}
         onPointerLeave={onStageLeave}
         aria-label={`View full ${project.title} dashboard`}
-        className={`focus-ring relative z-10 block aspect-[16/10] w-full overflow-hidden bg-navy-950 lg:aspect-auto lg:h-full ${
+        className={`focus-ring relative z-10 block aspect-[16/10] w-full overflow-hidden bg-navy-950 ${
           reversed ? "lg:order-2" : ""
         }`}
       >
@@ -246,8 +241,7 @@ export default function ProjectCard({
               alt=""
               fill
               sizes="(min-width: 1024px) 50vw, 100vw"
-              className={fitClass}
-              style={{ objectPosition: project.cardFocus ?? "center" }}
+              className="object-contain"
               loading="eager"
             />
           </div>
@@ -257,8 +251,7 @@ export default function ProjectCard({
               alt={wiping === null ? `${project.title} — screenshot ${base + 1} of ${slides.length}` : ""}
               fill
               sizes="(min-width: 1024px) 50vw, 100vw"
-              className={fitClass}
-              style={{ objectPosition: project.cardFocus ?? "center" }}
+              className="object-contain"
               priority
             />
           </div>
@@ -269,8 +262,7 @@ export default function ProjectCard({
                 alt={`${project.title} — screenshot ${wiping + 1} of ${slides.length}`}
                 fill
                 sizes="(min-width: 1024px) 50vw, 100vw"
-                className={fitClass}
-              style={{ objectPosition: project.cardFocus ?? "center" }}
+                className="object-contain"
                 loading="eager"
               />
             </div>
