@@ -848,6 +848,22 @@ export const platforms = [
     width: 202,
     height: 64,
     accent: "#2BA9E0"
+  },
+  {
+    name: "Fiverr",
+    href: "https://www.fiverr.com/adhamreda_data",
+    logo: "/images/freelance/fiverr.svg",
+    width: 400,
+    height: 121,
+    accent: "#1dbf73"
+  },
+  {
+    name: "Upwork",
+    href: "https://www.upwork.com/freelancers/~01f8a92a012f5a8267",
+    logo: "/images/freelance/upwork.svg",
+    width: 388,
+    height: 120,
+    accent: "#14a800"
   }
 ];
 

@@ -727,7 +727,9 @@ export const platformsAr = [
   { name: "مستقل" },
   { name: "كفيل" },
   { name: "نفذلي" },
-  { name: "توب كودر" }
+  { name: "توب كودر" },
+  { name: "فيفر" },
+  { name: "أب ورك" }
 ];
 
 export const navLinksAr = [

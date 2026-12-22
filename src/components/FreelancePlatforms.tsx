@@ -9,13 +9,13 @@ import { ArrowUpRight } from "lucide-react";
 const strings = {
   en: {
     eyebrow: "Freelance platforms",
-    lead: "Five platforms where I take on client work.\nEach mark opens my public profile there.",
+    lead: "Seven platforms where I take on client work.\nEach mark opens my public profile there.",
     open: "Open profile",
     newTab: "opens in a new tab"
   },
   ar: {
     eyebrow: "منصات العمل الحر",
-    lead: "خمس منصات أعمل عليها مع العملاء.\nكل علامة تفتح ملفي العام على المنصة.",
+    lead: "سبع منصات أعمل عليها مع العملاء.\nكل علامة تفتح ملفي العام على المنصة.",
     open: "افتح الملف",
     newTab: "يُفتح في تبويب جديد"
   }
@@ -161,12 +161,12 @@ export default function FreelancePlatforms() {
           <ul
             ref={listRef}
             aria-describedby="platforms-desc"
-            className="mt-9 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5"
+            className="mt-9 flex flex-wrap justify-center gap-x-3 gap-y-4"
           >
             {platforms.map((p, i) => {
               const label = (platformsAr[i] as { name: string } | undefined)?.name ?? p.name;
               return (
-                <li key={p.name} className="flex">
+                <li key={p.name} className="flex w-[104px]">
                   <a
                     ref={(el) => void (cardRefs.current[i] = el)}
                     href={p.href}
