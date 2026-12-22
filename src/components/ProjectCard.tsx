@@ -101,6 +101,10 @@ export default function ProjectCard({
       : project.gallery && project.gallery.length > 1
         ? project.gallery.map((g) => g.src)
         : [project.image];
+  // A project that hands the card its own images wants the page to fill the whole column,
+  // top to bottom, so the crop is anchored at the top left and only the sides are trimmed.
+  const fillsColumn = !!(project.cardImages && project.cardImages.length > 1);
+  const fitClass = fillsColumn ? "object-cover object-left-top" : "object-contain";
   const slideKey = slides.join("|");
   const [tick, setTick] = useState(0);
 
@@ -225,9 +229,9 @@ export default function ProjectCard({
         onPointerMove={onStageMove}
         onPointerLeave={onStageLeave}
         aria-label={`View full ${project.title} dashboard`}
-        className={`focus-ring relative z-10 block aspect-[16/10] w-full overflow-hidden bg-navy-950 ${
-          reversed ? "lg:order-2" : ""
-        }`}
+        className={`focus-ring relative z-10 block w-full overflow-hidden bg-navy-950 ${
+          fillsColumn ? "aspect-[16/10] lg:aspect-auto lg:h-full" : "aspect-[16/10]"
+        } ${reversed ? "lg:order-2" : ""}`}
       >
         <div
           ref={tiltRef}
@@ -241,7 +245,7 @@ export default function ProjectCard({
               alt=""
               fill
               sizes="(min-width: 1024px) 50vw, 100vw"
-              className="object-contain"
+              className={fitClass}
               loading="eager"
             />
           </div>
@@ -251,7 +255,7 @@ export default function ProjectCard({
               alt={wiping === null ? `${project.title} — screenshot ${base + 1} of ${slides.length}` : ""}
               fill
               sizes="(min-width: 1024px) 50vw, 100vw"
-              className="object-contain"
+              className={fitClass}
               priority
             />
           </div>
@@ -262,7 +266,7 @@ export default function ProjectCard({
                 alt={`${project.title} — screenshot ${wiping + 1} of ${slides.length}`}
                 fill
                 sizes="(min-width: 1024px) 50vw, 100vw"
-                className="object-contain"
+                className={fitClass}
                 loading="eager"
               />
             </div>
