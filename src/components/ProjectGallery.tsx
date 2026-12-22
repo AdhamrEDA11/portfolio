@@ -12,7 +12,8 @@ const strings = {
   ar: { gallery: "معرض لوحة البيانات", close: "إغلاق", prev: "السابق", next: "التالي" }
 };
 
-export default function ProjectGallery({ items, title }: { items: GalleryItem[]; title: string }) {
+export default function ProjectGallery({ items, title, wide }: { items: GalleryItem[]; title: string; wide?: boolean }) {
+  const aspect = wide ? "aspect-[2/1]" : "aspect-[16/10]";
   const [openIndex, setOpenIndex] = useState<number | null>(null);
   const { lang } = useLanguage();
   const s = strings[lang];
@@ -47,7 +48,7 @@ export default function ProjectGallery({ items, title }: { items: GalleryItem[];
             aria-label={item.caption}
             className="focus-ring group relative block overflow-hidden rounded-xl border border-ink-100 bg-navy-950 shadow-card transition-all duration-300 hover:-translate-y-1 hover:border-accent-blue/40 hover:shadow-xl dark:border-navy-border dark:shadow-card-dark"
           >
-            <div className="relative aspect-[16/10] w-full">
+            <div className={`relative w-full ${aspect}`}>
               <Image
                 src={item.src}
                 alt={item.caption}

@@ -42,7 +42,7 @@ export default function CaseStudyClient({ project, index }: { project: Project; 
       </div>
 
       {p.gallery && p.gallery.length > 0 && (
-        <ProjectGallery items={p.gallery} title={p.title} />
+        <ProjectGallery items={p.gallery} title={p.title} wide={p.galleryAspect === "2/1"} />
       )}
 
       <div className="mt-14">

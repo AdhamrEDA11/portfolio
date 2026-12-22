@@ -32,6 +32,7 @@ export type Project = {
   image: string;
   githubUrl?: string;
   gallery?: { src: string; caption: string }[];
+  galleryAspect?: string;
   insights: Insight[];
   workflow: { group: string; items: string[] }[];
   caseStudy: CaseStudySection[];
@@ -54,6 +55,7 @@ export const projects: Project[] = [
     keyResultLabel: "Revenue Modelled",
     keyResultValue: "£741,921",
     image: "/images/rail-gallery/executive-overview.png",
+    galleryAspect: "2/1",
     gallery: [
       { src: "/images/rail-gallery/home.png", caption: "Home — the landing page and the navigation across the eight pages" },
       { src: "/images/rail-gallery/executive-overview.png", caption: "Executive Overview — the five headline cards, daily rides, top routes and class share" },

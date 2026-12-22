@@ -9,6 +9,7 @@ export type ProjectAr = {
   datasetScale: string;
   keyResultLabel: string;
   gallery?: { src: string; caption: string }[];
+  galleryAspect?: string;
   insights: Insight[];
   workflow: { group: string; items: string[] }[];
   caseStudy: CaseStudySection[];
@@ -26,6 +27,7 @@ export const projectsAr: ProjectAr[] = [
     datasetScale:
       "31,653 رحلة على مدى 121 يومًا · 31 محطة · 3,751 صفًا للطقس لكل محطة في اليوم · 703 أماكن قريبة من المحطات · خمسة جداول في النموذج وخمسة جداول تعلّم آلي يقرأها التقرير",
     keyResultLabel: "الإيرادات المنمذجة",
+    galleryAspect: "2/1",
     gallery: [
       { src: "/images/rail-gallery/home.png", caption: "الصفحة الرئيسية — الغلاف والتنقل بين الصفحات الثماني" },
       { src: "/images/rail-gallery/executive-overview.png", caption: "النظرة التنفيذية — البطاقات الخمس، الرحلات اليومية، أكثر المسارات، وحصة الدرجات" },
