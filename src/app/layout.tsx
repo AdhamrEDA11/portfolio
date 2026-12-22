@@ -11,7 +11,7 @@ const inter = Inter({ subsets: ["latin"], variable: "--font-body", display: "swa
 const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-display", display: "swap" });
 const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono", display: "swap" });
 
-const siteUrl = "https://adhamreda.dev";
+const siteUrl = "https://adham-reda77.vercel.app";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

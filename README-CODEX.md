@@ -142,9 +142,11 @@ then work on how its card looks in the projects listing.
 
 ## 7. Known wrinkles worth knowing before you touch anything
 
-- `siteUrl` in `src/app/layout.tsx` is `https://adhamreda.dev`, which is not the
-  domain the site is served from today (`adham-reda77.vercel.app`). `sitemap.ts` and
-  `robots.ts` derive from it. Fix it only with a domain he actually owns.
+- The canonical URL is set in three places and they must stay in step:
+  `siteUrl` in `src/app/layout.tsx`, `siteUrl` in `src/app/sitemap.ts`, and the
+  `sitemap` line in `src/app/robots.ts`. All three point at
+  `https://adham-reda77.vercel.app`, the domain the site is served from today. If a
+  custom domain is ever pointed at the site, change all three together.
 - The contact form is a Formspree form id in `profile.formspreeFormId`; the section
   also offers LinkedIn and WhatsApp directly.
 - `public/images/rail-gallery/` holds two sets: the page captures used by the project
