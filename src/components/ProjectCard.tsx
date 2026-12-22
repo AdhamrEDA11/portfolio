@@ -104,7 +104,7 @@ export default function ProjectCard({
   // A project that hands the card its own images wants the page to fill the whole column,
   // top to bottom, so the crop is anchored at the top left and only the sides are trimmed.
   const fillsColumn = !!(project.cardImages && project.cardImages.length > 1);
-  const fitClass = fillsColumn ? "object-cover object-left-top" : "object-contain";
+  const fitClass = fillsColumn ? "object-contain lg:object-cover lg:object-left-top" : "object-contain";
   const slideKey = slides.join("|");
   const [tick, setTick] = useState(0);
 
