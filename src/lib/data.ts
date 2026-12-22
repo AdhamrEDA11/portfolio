@@ -33,6 +33,7 @@ export type Project = {
   githubUrl?: string;
   gallery?: { src: string; caption: string }[];
   galleryAspect?: string;
+  cardImages?: string[];
   insights: Insight[];
   workflow: { group: string; items: string[] }[];
   caseStudy: CaseStudySection[];
@@ -56,6 +57,16 @@ export const projects: Project[] = [
     keyResultValue: "£741,921",
     image: "/images/rail-gallery/executive-overview.png",
     galleryAspect: "2/1",
+    cardImages: [
+      "/images/rail-gallery/card-home.png",
+      "/images/rail-gallery/card-executive-overview.png",
+      "/images/rail-gallery/card-revenue-and-tickets.png",
+      "/images/rail-gallery/card-network-map.png",
+      "/images/rail-gallery/card-time-and-delays.png",
+      "/images/rail-gallery/card-weather-impact.png",
+      "/images/rail-gallery/card-station-explorer.png",
+      "/images/rail-gallery/card-machine-learning.png"
+    ],
     gallery: [
       { src: "/images/rail-gallery/home.png", caption: "Home — the landing page and the navigation across the eight pages" },
       { src: "/images/rail-gallery/executive-overview.png", caption: "Executive Overview — the five headline cards, daily rides, top routes and class share" },

@@ -10,6 +10,7 @@ export type ProjectAr = {
   keyResultLabel: string;
   gallery?: { src: string; caption: string }[];
   galleryAspect?: string;
+  cardImages?: string[];
   insights: Insight[];
   workflow: { group: string; items: string[] }[];
   caseStudy: CaseStudySection[];

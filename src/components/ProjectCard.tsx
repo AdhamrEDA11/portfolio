@@ -93,7 +93,14 @@ export default function ProjectCard({
   }, [revealed]);
 
   // The card walks through the project's real screenshots: overview, then detail, then proof.
-  const slides = project.gallery && project.gallery.length > 1 ? project.gallery.map((g) => g.src) : [project.image];
+  // The card shows the report pages on their own, without the service's page navigator,
+  // so a project can hand it a separate set of images framed for the card.
+  const slides =
+    project.cardImages && project.cardImages.length > 1
+      ? project.cardImages
+      : project.gallery && project.gallery.length > 1
+        ? project.gallery.map((g) => g.src)
+        : [project.image];
   const slideKey = slides.join("|");
   const [tick, setTick] = useState(0);
 
