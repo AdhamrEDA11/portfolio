@@ -65,14 +65,27 @@ export default function Hero() {
                 ]}
               />
               <br />
-              <RotatingTypewriter key={`${lang}-${introRuns}`} words={words} active={introRuns > 0} />
+              <span className="max-lg:inline-grid max-lg:w-full max-lg:align-top">
+                {/* Reserve the tallest phrase so the buttons stay still while typing. */}
+                {words.map((word) => (
+                  <span key={word} aria-hidden="true" className="invisible col-start-1 row-start-1 pe-2 motion-reduce:hidden lg:hidden">
+                    {word}
+                  </span>
+                ))}
+                <RotatingTypewriter
+                  key={`${lang}-${introRuns}`}
+                  className="col-start-1 row-start-1"
+                  words={words}
+                  active={introRuns > 0}
+                />
+              </span>
             </h1>
 
             <p className="mt-6 max-w-xl text-base leading-relaxed text-ink-600 dark:text-ink-300 sm:text-lg">
               {s.intro}
             </p>
 
-            <div className="mt-9 flex flex-wrap items-center gap-3">
+            <div className="mt-9 flex flex-wrap items-center gap-3 max-sm:[&>a]:justify-center max-sm:[&>a:first-child]:w-full max-sm:[&>a:not(:first-child)]:flex-1 max-sm:[&>a]:px-2 max-sm:[&>a]:whitespace-nowrap max-[365px]:[&>a]:text-xs">
               <Link
                 href="/#projects"
                 className="focus-ring inline-flex items-center gap-2 rounded-lg bg-accent-blue px-5 py-3 text-sm font-medium text-white transition-colors hover:bg-accent-blue/90"
@@ -98,7 +111,7 @@ export default function Hero() {
               </a>
             </div>
 
-            <div className="mt-9 flex items-center gap-4 text-ink-400">
+            <div className="mt-6 flex items-center gap-0 text-ink-400 max-sm:-mx-3 max-sm:[&>a]:grid max-sm:[&>a]:h-11 max-sm:[&>a]:w-11 max-sm:[&>a]:place-items-center sm:mt-9 sm:gap-4">
               <a href={profile.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn" className="focus-ring transition-colors hover:text-ink-900 dark:hover:text-white">
                 <Linkedin size={19} />
               </a>
@@ -191,3 +204,4 @@ function DashboardComposition() {
     </div>
   );
 }
+

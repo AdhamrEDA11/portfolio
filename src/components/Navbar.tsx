@@ -48,7 +48,22 @@ export default function Navbar() {
   }, []);
 
   useEffect(() => {
-    document.body.style.overflow = open ? "hidden" : "";
+    if (!open) return;
+    const desktop = window.matchMedia("(min-width: 1024px)");
+    function closeOnResize() {
+      if (desktop.matches) setOpen(false);
+    }
+    function closeOnEscape(event: KeyboardEvent) {
+      if (event.key === "Escape") setOpen(false);
+    }
+    document.body.style.overflow = "hidden";
+    desktop.addEventListener("change", closeOnResize);
+    window.addEventListener("keydown", closeOnEscape);
+    return () => {
+      document.body.style.overflow = "";
+      desktop.removeEventListener("change", closeOnResize);
+      window.removeEventListener("keydown", closeOnEscape);
+    };
   }, [open]);
 
   return (
@@ -60,7 +75,7 @@ export default function Navbar() {
       }`}
     >
       <div className={`container-x flex items-center justify-between transition-all duration-300 ${scrolled ? "h-16" : "h-20"}`}>
-        <Link href="/#home" className="focus-ring font-display text-[15px] font-bold tracking-tight text-ink-900 dark:text-white">
+        <Link href="/#home" onClick={() => setOpen(false)} className="focus-ring font-display text-[15px] font-bold tracking-tight text-ink-900 dark:text-white">
           {profile.name.toUpperCase()}
         </Link>
 
@@ -112,7 +127,7 @@ export default function Navbar() {
           <button
             onClick={toggleLang}
             aria-label="Toggle language"
-            className="focus-ring flex h-9 w-9 items-center justify-center rounded-lg border border-ink-100 text-ink-900 dark:border-navy-border dark:text-white"
+            className="focus-ring flex h-11 w-11 items-center justify-center rounded-lg border border-ink-100 text-ink-900 dark:border-navy-border dark:text-white"
           >
             <Languages size={16} />
           </button>
@@ -120,8 +135,9 @@ export default function Navbar() {
           <button
             aria-label={open ? s.closeMenu : s.openMenu}
             aria-expanded={open}
+            aria-controls="mobile-navigation"
             onClick={() => setOpen((v) => !v)}
-            className="focus-ring flex h-9 w-9 items-center justify-center rounded-lg border border-ink-100 text-ink-900 dark:border-navy-border dark:text-white"
+            className="focus-ring flex h-11 w-11 items-center justify-center rounded-lg border border-ink-100 text-ink-900 dark:border-navy-border dark:text-white"
           >
             {open ? <X size={18} /> : <Menu size={18} />}
           </button>
@@ -129,11 +145,13 @@ export default function Navbar() {
       </div>
 
       <div
-        className={`fixed inset-x-0 top-16 z-40 origin-top overflow-hidden bg-white transition-[max-height] duration-300 ease-out dark:bg-navy-950 lg:hidden ${
-          open ? "max-h-[calc(100vh-4rem)]" : "max-h-0"
+        id="mobile-navigation"
+        aria-hidden={!open}
+        className={`fixed inset-x-0 top-16 z-40 origin-top overflow-y-auto overscroll-contain bg-white transition-[max-height] duration-300 ease-out dark:bg-navy-950 lg:hidden ${
+          open ? "max-h-[calc(100dvh-4rem)]" : "invisible max-h-0"
         }`}
       >
-        <nav className="container-x flex flex-col gap-1 py-6">
+        <nav className="container-x flex flex-col gap-1 pt-6 pb-[max(1.5rem,env(safe-area-inset-bottom))]">
           {links.map((link) => (
             <Link
               key={link.href}
@@ -165,3 +183,4 @@ export default function Navbar() {
     </header>
   );
 }
+

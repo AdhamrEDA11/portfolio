@@ -43,9 +43,10 @@ export default function ProjectCard({
 }: {
   project: Project;
   reversed?: boolean;
-  onOpenImage: (project: Project) => void;
+  onOpenImage: (project: Project, slide: number) => void;
 }) {
   const { lang } = useLanguage();
+  const summary = project.cardSummary ?? project;
   const s = strings[lang];
 
   const cardRef = useRef<HTMLElement>(null);
@@ -215,17 +216,17 @@ export default function ProjectCard({
     <article
       ref={cardRef}
       onPointerMove={onCardMove}
-      className="card-live group relative grid gap-6 overflow-hidden rounded-2xl border border-ink-100 bg-white shadow-card transition-[border-color,box-shadow] duration-300 hover:border-accent-blue/40 hover:shadow-xl dark:border-navy-border dark:bg-navy-850 dark:shadow-card-dark lg:grid-cols-2 lg:gap-0"
+      className="card-live group relative grid overflow-hidden rounded-2xl border border-ink-100 bg-white shadow-card transition-[border-color,box-shadow] duration-300 hover:border-accent-blue/40 hover:shadow-xl dark:border-navy-border dark:bg-navy-850 dark:shadow-card-dark lg:grid-cols-2"
     >
       <div className="card-spotlight absolute inset-0 z-0" aria-hidden="true" />
 
       <button
         ref={stageRef}
-        onClick={() => onOpenImage(project)}
+        onClick={() => onOpenImage(project, current)}
         onPointerMove={onStageMove}
         onPointerLeave={onStageLeave}
         aria-label={`View full ${project.title} dashboard`}
-        className={`focus-ring relative z-10 block aspect-[16/10] w-full overflow-hidden bg-navy-950 ${
+        className={`focus-ring relative z-10 block aspect-[16/10] w-full overflow-hidden bg-navy-950 lg:self-center ${
           reversed ? "lg:order-2" : ""
         }`}
       >
@@ -242,7 +243,7 @@ export default function ProjectCard({
               fill
               sizes="(min-width: 1024px) 50vw, 100vw"
               className="object-contain"
-              loading="eager"
+              loading="lazy"
             />
           </div>
           <div className="absolute inset-0">
@@ -252,7 +253,7 @@ export default function ProjectCard({
               fill
               sizes="(min-width: 1024px) 50vw, 100vw"
               className="object-contain"
-              priority
+              loading="lazy"
             />
           </div>
           {wiping !== null && (
@@ -279,10 +280,10 @@ export default function ProjectCard({
         </span>
       </button>
 
-      <div className={`relative z-10 flex flex-col justify-center p-6 sm:p-8 ${reversed ? "lg:order-1" : ""}`}>
+      <div className={`relative z-10 flex flex-col justify-center p-4 min-[370px]:p-6 sm:p-8 ${reversed ? "lg:order-1" : ""}`}>
         <span className="text-xs font-medium text-accent-blue dark:text-accent-cyan">{project.type}</span>
-        <h3 className="mt-2 font-display text-2xl font-semibold text-ink-900 dark:text-white">{project.title}</h3>
-        <p className="mt-3 text-sm leading-relaxed text-ink-600 dark:text-ink-300">{project.description}</p>
+        <h3 className="mt-2 font-display text-2xl font-semibold text-ink-900 dark:text-white">{summary.title}</h3>
+        <p className="mt-3 text-sm leading-relaxed text-ink-600 dark:text-ink-300">{summary.description}</p>
 
         <ul className="mt-5 flex flex-wrap gap-2" aria-label={s.tools}>
           {project.tools.map((tool) => (
@@ -296,24 +297,26 @@ export default function ProjectCard({
         </ul>
 
         <div className="mt-5 grid grid-cols-2 overflow-hidden rounded-xl border border-ink-100 bg-ink-50/60 transition-colors duration-300 group-hover:border-accent-blue/30 dark:border-navy-border dark:bg-navy-900/60">
-          <div className="px-4 py-3">
+          <div className="px-2.5 py-3 sm:px-4">
             <span className="text-[11px] text-ink-400">{project.keyResultLabel}</span>
-            <div className="num text-2xl font-semibold text-ink-900 dark:text-white">
+            <div className="num text-[clamp(16px,5.25vw,24px)] font-semibold text-ink-900 dark:text-white">
               <CountUp value={project.keyResultValue} />
             </div>
           </div>
-          <div className="border-ink-100 px-4 py-3 ltr:border-l rtl:border-r dark:border-navy-border">
+          <div className="border-ink-100 px-2.5 py-3 sm:px-4 ltr:border-l rtl:border-r dark:border-navy-border">
             <span className="text-[11px] text-ink-400">{s.scale}</span>
-            <div className="num mt-1 text-sm font-medium leading-snug text-ink-700 dark:text-ink-200">
-              {project.datasetScale}
+            <div className="num mt-1 text-xs font-medium leading-snug sm:text-sm text-ink-700 dark:text-ink-200">
+              {project.cardSummary
+                ? summary.datasetScale.split(" · ").map((part) => <span className="block" key={part}>{part}</span>)
+                : summary.datasetScale}
             </div>
           </div>
         </div>
 
-        <div className="mt-6 flex flex-wrap items-center gap-4">
+        <div className="mt-5 grid grid-cols-[1.12fr_1fr] gap-2 sm:mt-6 sm:flex sm:flex-wrap sm:items-center sm:gap-4">
           <Link
             href={`/projects/${project.slug}`}
-            className="focus-ring group/cta inline-flex items-center gap-2 rounded-full bg-ink-900 px-5 py-2.5 text-sm font-medium text-white transition-all duration-300 hover:gap-3 hover:bg-accent-blue dark:bg-white dark:text-navy-950 dark:hover:bg-accent-cyan"
+            className="focus-ring group/cta inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-full sm:gap-2 bg-ink-900 px-1.5 py-2.5 text-xs font-medium sm:px-5 sm:text-sm text-white transition-all duration-300 sm:hover:gap-3 hover:bg-accent-blue dark:bg-white dark:text-navy-950 dark:hover:bg-accent-cyan"
           >
             {s.viewCaseStudy}
             <ArrowUpRight size={15} className="transition-transform duration-300 group-hover/cta:-translate-y-0.5 group-hover/cta:translate-x-0.5" />
@@ -324,10 +327,10 @@ export default function ProjectCard({
               target="_blank"
               rel="noreferrer"
               aria-label={`${s.viewGithub} — ${project.title} (GitHub, opens in a new tab)`}
-              className="focus-ring group/gh inline-flex items-center gap-2 rounded-full border border-ink-200 px-4 py-2 text-sm font-medium text-ink-700 transition-all duration-300 hover:-translate-y-0.5 hover:border-accent-blue/60 hover:text-accent-blue hover:shadow-md dark:border-navy-border dark:text-ink-200 dark:hover:border-accent-cyan/60 dark:hover:text-accent-cyan"
+              className="focus-ring group/gh inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-full sm:gap-2 border border-ink-200 px-1.5 py-2 text-xs font-medium sm:px-4 sm:text-sm text-ink-700 transition-all duration-300 hover:-translate-y-0.5 hover:border-accent-blue/60 hover:text-accent-blue hover:shadow-md dark:border-navy-border dark:text-ink-200 dark:hover:border-accent-cyan/60 dark:hover:text-accent-cyan"
             >
               <Github size={15} /> {s.viewGithub}
-              <ExternalLink size={12} className="opacity-50 transition-opacity group-hover/gh:opacity-100" />
+              <ExternalLink size={12} className="hidden opacity-50 transition-opacity sm:block group-hover/gh:opacity-100" />
             </a>
           ) : (
             <span className="inline-flex items-center gap-1.5 text-sm text-ink-400">
@@ -339,3 +342,4 @@ export default function ProjectCard({
     </article>
   );
 }
+

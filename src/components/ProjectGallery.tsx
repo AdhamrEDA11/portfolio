@@ -1,15 +1,16 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import Image from "next/image";
-import { X, ZoomIn, ChevronLeft, ChevronRight } from "lucide-react";
+import { ZoomIn } from "lucide-react";
+import ImageViewerModal from "./ImageViewerModal";
 import { useLanguage } from "@/lib/language-context";
 
 type GalleryItem = { src: string; caption: string };
 
 const strings = {
-  en: { gallery: "Dashboard Gallery", close: "Close", prev: "Previous", next: "Next" },
-  ar: { gallery: "معرض لوحة البيانات", close: "إغلاق", prev: "السابق", next: "التالي" }
+  en: { gallery: "Dashboard Gallery" },
+  ar: { gallery: "معرض لوحة البيانات" }
 };
 
 export default function ProjectGallery({ items, title, wide }: { items: GalleryItem[]; title: string; wide?: boolean }) {
@@ -17,21 +18,6 @@ export default function ProjectGallery({ items, title, wide }: { items: GalleryI
   const [openIndex, setOpenIndex] = useState<number | null>(null);
   const { lang } = useLanguage();
   const s = strings[lang];
-
-  useEffect(() => {
-    if (openIndex === null) return;
-    document.body.style.overflow = "hidden";
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpenIndex(null);
-      if (e.key === "ArrowRight") setOpenIndex((i) => (i === null ? i : (i + 1) % items.length));
-      if (e.key === "ArrowLeft") setOpenIndex((i) => (i === null ? i : (i - 1 + items.length) % items.length));
-    };
-    window.addEventListener("keydown", onKey);
-    return () => {
-      document.body.style.overflow = "";
-      window.removeEventListener("keydown", onKey);
-    };
-  }, [openIndex, items.length]);
 
   if (!items || items.length === 0) return null;
 
@@ -60,7 +46,7 @@ export default function ProjectGallery({ items, title, wide }: { items: GalleryI
               <span className="absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-full bg-black/50 text-white opacity-0 backdrop-blur-sm transition-opacity group-hover:opacity-100">
                 <ZoomIn size={15} />
               </span>
-              <p className="absolute inset-x-0 bottom-0 px-3 py-2.5 text-left text-xs font-medium leading-snug text-white sm:text-[13px]">
+              <p className="absolute inset-x-0 bottom-0 px-3 py-2.5 text-start text-xs font-medium leading-snug text-white sm:text-[13px]">
                 {item.caption}
               </p>
             </div>
@@ -69,68 +55,14 @@ export default function ProjectGallery({ items, title, wide }: { items: GalleryI
       </div>
 
       {openIndex !== null && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label={`${title}, ${items[openIndex].caption}`}
-          className="animate-scale-in fixed inset-0 z-[100] flex flex-col bg-navy-950/95 backdrop-blur-sm"
-          onClick={() => setOpenIndex(null)}
-        >
-          <div className="flex items-center justify-between px-4 py-4 sm:px-6" onClick={(e) => e.stopPropagation()}>
-            <div>
-              <p className="text-sm font-medium text-white">{title}</p>
-              <p className="text-xs text-ink-300">{items[openIndex].caption}</p>
-            </div>
-            <button
-              onClick={() => setOpenIndex(null)}
-              aria-label={s.close}
-              className="focus-ring flex h-9 w-9 items-center justify-center rounded-full border border-white/20 text-white"
-            >
-              <X size={16} />
-            </button>
-          </div>
-
-          <div className="relative flex flex-1 items-center justify-between gap-2 px-2 pb-6 sm:px-6" onClick={(e) => e.stopPropagation()}>
-            <button
-              onClick={() => setOpenIndex((i) => (i === null ? i : (i - 1 + items.length) % items.length))}
-              aria-label={s.prev}
-              className="focus-ring hidden h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/20 text-white sm:flex"
-            >
-              <ChevronLeft size={18} />
-            </button>
-
-            <div className="relative h-full w-full flex-1">
-              <Image
-                src={items[openIndex].src}
-                alt={items[openIndex].caption}
-                fill
-                sizes="100vw"
-                className="object-contain"
-                priority
-              />
-            </div>
-
-            <button
-              onClick={() => setOpenIndex((i) => (i === null ? i : (i + 1) % items.length))}
-              aria-label={s.next}
-              className="focus-ring hidden h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/20 text-white sm:flex"
-            >
-              <ChevronRight size={18} />
-            </button>
-          </div>
-
-          <div className="flex justify-center gap-1.5 pb-5">
-            {items.map((_, i) => (
-              <span
-                key={i}
-                className={`h-1.5 w-1.5 rounded-full transition-colors ${
-                  i === openIndex ? "bg-white" : "bg-white/30"
-                }`}
-              />
-            ))}
-          </div>
-        </div>
+        <ImageViewerModal
+          items={items}
+          title={title}
+          initialIndex={openIndex}
+          onClose={() => setOpenIndex(null)}
+        />
       )}
     </div>
   );
 }
+

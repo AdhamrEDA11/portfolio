@@ -102,7 +102,7 @@ export default function Contact() {
                   name="message"
                   required
                   rows={5}
-                  className="focus-ring w-full rounded-lg border border-ink-200 bg-white px-3.5 py-2.5 text-sm text-ink-900 dark:border-navy-border dark:bg-navy-850 dark:text-white"
+                  className="focus-ring w-full rounded-lg border border-ink-200 bg-white px-3.5 py-2.5 text-base sm:text-sm text-ink-900 dark:border-navy-border dark:bg-navy-850 dark:text-white"
                 />
                 <ValidationError prefix={s.message} field="message" errors={state.errors} className="mt-1 text-xs text-red-500" />
               </div>
@@ -144,8 +144,9 @@ function Field({
         name={id}
         type={type}
         required={required}
-        className="focus-ring w-full rounded-lg border border-ink-200 bg-white px-3.5 py-2.5 text-sm text-ink-900 dark:border-navy-border dark:bg-navy-850 dark:text-white"
+        className="focus-ring w-full rounded-lg border border-ink-200 bg-white px-3.5 py-2.5 text-base sm:text-sm text-ink-900 dark:border-navy-border dark:bg-navy-850 dark:text-white"
       />
     </div>
   );
 }
+
