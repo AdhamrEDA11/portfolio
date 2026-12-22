@@ -95,7 +95,7 @@ export default function CaseStudyClient({ project, index }: { project: Project; 
                         }`}
                       >
                         {section.body.map((para, j) => (
-                          <p key={j} className="text-sm leading-relaxed text-ink-600 dark:text-ink-300">
+                          <p key={j} className="[overflow-wrap:anywhere] text-sm leading-relaxed text-ink-600 dark:text-ink-300">
                             {para}
                           </p>
                         ))}
@@ -141,3 +141,4 @@ export default function CaseStudyClient({ project, index }: { project: Project; 
     </div>
   );
 }
+
