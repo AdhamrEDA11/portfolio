@@ -40,6 +40,128 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    slug: "uk-rail-intelligence-analytics",
+    githubUrl: "https://github.com/AdhamrEDA11/uk-rail-intelligence-analytics",
+    type: "SQL Server · Python · Power BI · DAX · GitHub Actions",
+    title: "Rail Intelligence — UK ticket journeys, modelled and forecast",
+    objective:
+      "Turn four months of UK ticket sales into one model that answers where the network earns, where it loses time, and what May 2024 will sell.",
+    description:
+      "31,653 ticket journeys cleaned in SQL Server and modelled into a five-table star schema, forecast for May 2024, and reported in an eight-page Power BI report. Everything behind the report runs by itself in GitHub Actions: seven numbered notebooks pull the pinned inputs, clean, model, forecast, publish and verify every day at 01:00 UTC, and the report reads the published tables over HTTPS, so its only manual step is a refresh.",
+    tools: ["SQL Server", "Python", "Power BI", "DAX", "GitHub Actions", "pandas"],
+    datasetScale:
+      "31,653 ticket journeys over 121 days · 31 stations · 3,751 station-day weather rows · 703 nearby places · 5 model tables plus the 5 ML tables the forecast page reads",
+    keyResultLabel: "Revenue Modelled",
+    keyResultValue: "£741,921",
+    image: "/images/rail-gallery/executive-overview.png",
+    gallery: [
+      { src: "/images/rail-gallery/home.png", caption: "Home — the landing page and the navigation across the eight pages" },
+      { src: "/images/rail-gallery/executive-overview.png", caption: "Executive Overview — the five headline cards, daily rides, top routes and class share" },
+      { src: "/images/rail-gallery/revenue-and-tickets.png", caption: "Revenue & Tickets — revenue by month, route, class, ticket type and channel" },
+      { src: "/images/rail-gallery/network-map.png", caption: "Network Map — departures by station on a map, with each station's share" },
+      { src: "/images/rail-gallery/time-and-delays.png", caption: "Time & Delays — delay rate, average delay, reasons, by hour and by day of week" },
+      { src: "/images/rail-gallery/weather-impact.png", caption: "Weather Impact — temperature, rain and wind against the journeys affected" },
+      { src: "/images/rail-gallery/station-explorer.png", caption: "Station Explorer — places near each station, with category, rating and opening hours" },
+      { src: "/images/rail-gallery/machine-learning.png", caption: "Machine Learning — the May forecast, its 90% range, and the five models compared" }
+    ],
+    insights: [
+      { label: "Journeys", value: "31,653" },
+      { label: "Revenue", value: "£741,921" },
+      { label: "Average Fare", value: "£23.44" },
+      { label: "Delayed or Cancelled", value: "13.18%" },
+      { label: "Average Delay", value: "42.2 min" },
+      { label: "May 2024 Forecast", value: "8,094 tickets" }
+    ],
+    workflow: [
+      { group: "SQL Server", items: ["Raw landing table", "Six cleaning rules", "Five-table star schema", "Nine assertions"] },
+      { group: "Python", items: ["Seven pipeline notebooks", "Forecast and recommender", "Publish and verify"] },
+      { group: "Power BI", items: ["44 DAX measures", "Eight-page report", "Six relationships"] },
+      { group: "GitHub Actions", items: ["Daily 01:00 UTC run", "Ten tables published", "Hashes verified over HTTPS"] }
+    ],
+    caseStudy: [
+      {
+        heading: "Team",
+        body: [
+          "The analysis began as a team project on the DEPI (Digital Egypt Pioneers Initiative) data analyst program, six people over four months of ticket sales. This repository is that analysis rebuilt so it runs on its own: the same cleaning rules, the same model and the same numbers, moved into seven notebooks and a daily pipeline with no manual step behind the report."
+        ]
+      },
+      {
+        heading: "Business Problem",
+        body: [
+          "A ticket export holds the money and the time at once: what was sold, on which route, in which class, through which channel, and what happened on the day. Read one row at a time it answers nothing. The questions a network operator asks are the same three every month: which routes carry the revenue, where the delay actually comes from, and what next month will sell.",
+          "The original project answered them once, by hand, in a folder on one laptop. The export was imported through a wizard, the cleaning was a script that assumed tables it never created, and the report read five CSVs from a Downloads folder that no code produced. A refresh could not be repeated. Rebuilding it meant making every one of those steps reproducible and keeping the numbers identical."
+        ]
+      },
+      {
+        heading: "Data",
+        body: [
+          "One CSV, 31,653 rows and 18 columns, covering 1 January to 30 April 2024 across 121 journey days: purchase date and time, journey date and time, route, ticket class and type, purchase channel, railcard, price, journey status, delay minutes and delay reason. Alongside it, three enrichment files: 31 stations with coordinates, daily weather for those stations, and 703 places within walking distance of them.",
+          "Every input is pinned by commit and sha256 in config/sources.toml, and notebook 01 refuses to run if a file does not match. A run today and a run in six months therefore build the same numbers, and a file that changes upstream stops the job instead of moving a figure quietly."
+        ]
+      },
+      {
+        heading: "Cleaning",
+        body: [
+          "The raw file lands in a landing table untouched, and the working copy is built from it, so the raw table is never edited. Six normalisation rules from the project's own cleaning script then run unchanged: station names unified (Edinburgh Waverley had arrived under two spellings), delay reasons reduced to a fixed set, 'No Delay' filled for the 27,481 on-time journeys, price bounds checked against the real range of £1 to £267, and the two derived date columns kept equal to the dates they copy.",
+          "The audit that follows is not a printout: 13 checks, each able to fail the run, including no duplicate transaction, the missing arrival times belonging exactly to the 1,880 cancelled journeys, and the exported CSV hashing to the pinned snapshot value (6,672,521 bytes)."
+        ]
+      },
+      {
+        heading: "Modelling",
+        body: [
+          "The model is a star schema in SQL Server: fact_journey at one row per ticket journey (31,653), fact_weather_daily at one row per station per day (3,751), dim_station (31), dim_date (145 days, 8 December 2023 to 30 April 2024) and station_nearby_places (703). Six relationships join them on real keys, and nine assertions run after the build: row counts, the 145-day calendar, revenue of £741,921.00, 4,172 delayed or cancelled journeys, 1,118 refund requests, and no journey without a station.",
+          "The three enrichment files arrived in the original project through an import wizard that renamed their columns and recorded nothing, which is why the model script in the repository reads columns the CSV does not have. The rebuild writes that mapping down and asserts the upstream headers, so a change upstream stops the run instead of producing a silently empty column."
+        ]
+      },
+      {
+        heading: "Forecasting",
+        body: [
+          "The forecast is the team's own notebook, kept as written: it trains on January to March, tests on April and forecasts May 2024 with a 90% range, across seven targets (rides, tickets and revenue, each split into standard and first class). Five models are compared, and Gradient Boosting is the most accurate at 11.0% mean error, against 14.56% for linear regression, 19.51% for random forest and 22.23% and 28.95% for the two baselines.",
+          "May 2024 comes out at 8,094 tickets and £189,957 of revenue, with a 90% range of £183,554 to £196,359. The notebook writes five outputs with one set of column names and the report reads five tables with another; that gap was closed by hand once, in a Downloads folder, and is now a module with the mapping written down."
+        ]
+      },
+      {
+        heading: "Power BI Report",
+        body: [
+          "Eight pages, each built around one question: Home, Executive Overview, Revenue & Tickets, Network Map, Time & Delays, Weather Impact, Station Explorer and Machine Learning. The model carries 44 DAX measures and six relationships, and every page shares the same navigation, KPI-card layout and visual template.",
+          "The report reads the published tables over HTTPS rather than a local path, so opening it anywhere reads whatever the last run published. The repository carries the report as a PDF, the semantic model beside it as a .bim, and the Power BI Project folder, but never the .pbix itself."
+        ]
+      },
+      {
+        heading: "Automation",
+        body: [
+          "Seven notebooks are the seven steps, and the shared code sits in modules underneath them rather than pasted into cells: pull, clean and load, model, forecast, recommender, publish, verify. A GitHub Actions workflow runs them in order every day at 01:00 UTC, or on demand. It holds one secret, a deploy key for the data repository, and no credentials in the code.",
+          "Notebook 06 exports the ten tables the report reads, writes a manifest naming the run that produced them, and pushes both to a separate public repository: https://github.com/AdhamrEDA11/rail-intelligence-data. Notebook 07 then fetches every published file back over HTTPS and hashes it against what the run recorded, applies the report's ten queries to the published files, resolves every DAX reference and visual binding, and lints the Power Query. A broken publish cannot pass as a good one."
+        ]
+      },
+      {
+        heading: "Key Insights",
+        body: [
+          "£741,921 of revenue on 31,653 journeys, an average of £23.44. January is the strongest month at £199,618 and February the weakest at £159,374, and the four months hold between 7,644 and 8,117 tickets each, so demand is flat rather than seasonal.",
+          "4,172 journeys (13.18%) were delayed or cancelled, and a late journey runs 42.2 minutes late on average. Weather is the single largest reason with 1,372 journeys, ahead of signal failure (970), staffing (809), technical issues (707) and traffic (314). Standard class carries 90.3% of journeys and First Class 9.7%; Advance tickets are the largest type at 17,561, ahead of Off-Peak (8,752) and Anytime (5,340).",
+          "Manchester Piccadilly to Liverpool Lime Street is the busiest route at 4,628 journeys, ahead of London Euston to Birmingham New Street (4,209) and London Kings Cross to York (3,922)."
+        ]
+      },
+      {
+        heading: "Business Recommendations",
+        body: [
+          "Treat weather as an operational input, not a background note: it is the largest single delay reason and the report already carries daily weather per station, so the same data that explains the delay can be used to plan around it.",
+          "Protect the four routes that carry the most journeys and the most revenue, since they set both the volume and the delay picture, and hold the forecast to a monthly review: the May figure is a 90% range of £183,554 to £196,359, which is the band the plan should be read against."
+        ]
+      },
+      {
+        heading: "Conclusion",
+        body: [
+          "The result is one pipeline from a pinned raw file to a published, verified set of tables, with the model, the forecast and the report rebuilt on top of it and every figure asserted on the way through. The analysis is the team's; what changed is that it now runs by itself, every day, and says so when it fails."
+        ]
+      }
+    ],
+    recommendations: [
+      "Use the station-level weather already in the model as an operational input, since weather is the largest single delay reason at 1,372 journeys",
+      "Protect the four busiest routes, which set both the volume and the delay picture, and read the May plan against its 90% range of £183,554 to £196,359"
+    ]
+  },
+  {
     slug: "agritech-egypt-agriculture-2000-2024",
     githubUrl: "https://github.com/AdhamrEDA11/agritech-egypt-agriculture",
     type: "SQL Server · T-SQL · Power BI · DAX",
