@@ -25,6 +25,7 @@ export type Project = {
   title: string;
   objective: string;
   description: string;
+  cardSummary?: { title: string; description: string; datasetScale: string };
   tools: string[];
   datasetScale: string;
   keyResultLabel: string;
@@ -43,6 +44,11 @@ export type Project = {
 export const projects: Project[] = [
   {
     slug: "uk-rail-intelligence-analytics",
+    cardSummary: {
+      title: "UK Rail Intelligence",
+      description: "Weather was the leading cause of disruption across 4,172 delayed or cancelled journeys. A daily pipeline feeds the Power BI report on revenue, delays and May ticket forecasts.",
+      datasetScale: "31,653 journeys · 31 stations"
+    },
     githubUrl: "https://github.com/AdhamrEDA11/uk-rail-intelligence-analytics",
     type: "SQL Server · Python · Power BI · DAX · GitHub Actions",
     title: "Rail Intelligence — UK ticket journeys, modelled and forecast",
@@ -176,6 +182,11 @@ export const projects: Project[] = [
   },
   {
     slug: "agritech-egypt-agriculture-2000-2024",
+    cardSummary: {
+      title: "AgriTech — Egypt, 2000–2024",
+      description: "Egypt’s crop output rose 51.8% over 25 years. The Power BI report compares growth in harvested area with yield gains using data from FAOSTAT, the World Bank and NASA.",
+      datasetScale: "78 crops · 25 years"
+    },
     githubUrl: "https://github.com/AdhamrEDA11/agritech-egypt-agriculture",
     type: "SQL Server · T-SQL · Power BI · DAX",
     title: "AgriTech — Egypt's Agriculture, 2000–2024",
@@ -802,7 +813,7 @@ export const certifications = [
 ];
 
 export const heroStats = [
-  { value: "8", label: "End-to-End Analytics Projects" },
+  { value: String(projects.length), label: "End-to-End Analytics Projects" },
   { value: "5", label: "Core Analytics Tools" },
   { value: String(certifications.length), label: "Certifications Earned" },
   { value: "Power BI · SQL · Python · Excel · Looker", label: "Toolkit" }
@@ -876,3 +887,4 @@ export const navLinks = [
   { label: "Certifications", href: "/#certifications" },
   { label: "Contact", href: "/#contact" }
 ];
+

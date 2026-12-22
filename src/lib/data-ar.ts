@@ -1,4 +1,4 @@
-import { Insight, CaseStudySection } from "./data";
+import { projects, type Insight, type CaseStudySection } from "./data";
 
 export type ProjectAr = {
   slug: string;
@@ -6,6 +6,7 @@ export type ProjectAr = {
   title: string;
   objective: string;
   description: string;
+  cardSummary?: { title: string; description: string; datasetScale: string };
   datasetScale: string;
   keyResultLabel: string;
   gallery?: { src: string; caption: string }[];
@@ -20,6 +21,11 @@ export type ProjectAr = {
 export const projectsAr: ProjectAr[] = [
   {
     slug: "uk-rail-intelligence-analytics",
+    cardSummary: {
+      title: "قطارات بريطانيا",
+      description: "تأخرت أو أُلغيت 4,172 رحلة، وكان الطقس السبب الأكثر شيوعًا. يعرض تقرير Power BI الإيرادات وأسباب التأخير وتوقّعات مبيعات مايو.",
+      datasetScale: "31,653 رحلة · 31 محطة"
+    },
     type: "SQL Server · Python · Power BI · DAX · GitHub Actions",
     title: "Rail Intelligence — تذاكر السكك الحديدية في المملكة المتحدة، نمذجة وتوقّع",
     objective: "تحويل أربعة أشهر من مبيعات التذاكر في المملكة المتحدة إلى نموذج واحد يجيب عن ثلاثة أسئلة: من أين تأتي الإيرادات، وأين تُفقد الدقائق، وكم ستُبيع في مايو 2024.",
@@ -138,6 +144,11 @@ export const projectsAr: ProjectAr[] = [
   },
   {
     slug: "agritech-egypt-agriculture-2000-2024",
+    cardSummary: {
+      title: "الزراعة في مصر 2000–2024",
+      description: "زاد إنتاج المحاصيل بنسبة 51.8٪ خلال 25 عامًا. يوضّح التقرير كيف ساهم التوسّع في المساحة المزروعة وتحسّن الإنتاجية في هذه الزيادة.",
+      datasetScale: "78 محصولًا · 25 عامًا"
+    },
     type: "SQL Server · T-SQL · Power BI · DAX",
     title: "AgriTech — زراعة مصر، 2000–2024",
     objective: "تجميع 25 عامًا من البيانات العامة عن المحاصيل والري والمناخ والأراضي والسكان في رؤية واحدة للزراعة المصرية.",
@@ -709,7 +720,7 @@ export const certificationsAr = [
 ];
 
 export const heroStatsAr = [
-  { value: "8", label: "مشاريع تحليل بيانات متكاملة" },
+  { value: String(projects.length), label: "مشاريع تحليل بيانات متكاملة" },
   { value: "5", label: "أدوات تحليل أساسية" },
   { value: "4", label: "شهادات حاصل عليها" },
   { value: "Power BI · SQL · Python · Excel · Looker", label: "الأدوات" }
@@ -741,3 +752,4 @@ export const navLinksAr = [
   { label: "الشهادات", href: "/#certifications" },
   { label: "تواصل", href: "/#contact" }
 ];
+
