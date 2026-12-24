@@ -748,7 +748,7 @@ export const workflowSteps = [
 export const experience = [
   {
     role: "Data Analyst Intern",
-    period: "Jul 2026 – Present",
+    period: "Jul 2026 – 11 Dec 2026",
     location: "Cairo, Egypt · Hybrid",
     org: "Digital Egypt Pioneers Initiative (DEPI)",
     points: [
