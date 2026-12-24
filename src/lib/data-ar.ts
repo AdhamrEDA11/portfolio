@@ -666,7 +666,7 @@ export const workflowStepsAr = [
 export const experienceAr = [
   {
     role: "متدرب محلل بيانات",
-    period: "يوليو 2026 – حتى الآن",
+    period: "يوليو 2026 – 11 ديسمبر 2026",
     location: "القاهرة، مصر · هجين",
     org: "مبادرة رواد مصر الرقمية (DEPI)",
     points: [
