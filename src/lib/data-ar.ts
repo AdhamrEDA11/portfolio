@@ -23,7 +23,7 @@ export const projectsAr: ProjectAr[] = [
     slug: "uk-rail-intelligence-analytics",
     cardSummary: {
       title: "قطارات بريطانيا",
-      description: "تأخرت أو أُلغيت 4,172 رحلة، وكان الطقس السبب الأكثر شيوعًا. يعرض تقرير Power BI الإيرادات وأسباب التأخير وتوقّعات مبيعات مايو.",
+      description: "تأخرت أو أُلغيت 4,172 رحلة، وكان الطقس السبب الأكثر شيوعًا. يعرض تقرير Power BI الإيرادات وأسباب التأخير وتوقّعات مبيعات مايو. إحداثيات المحطات والطقس اليومي من واجهات Open-Meteo، والأماكن القريبة من كل محطة جمعها سكربت Selenium من نتائج بحث Google Maps.",
       datasetScale: "31,653 رحلة · 31 محطة"
     },
     type: "SQL Server · Python · Power BI · DAX · GitHub Actions",

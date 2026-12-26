@@ -46,7 +46,7 @@ export const projects: Project[] = [
     slug: "uk-rail-intelligence-analytics",
     cardSummary: {
       title: "UK Rail Intelligence",
-      description: "Weather was the leading cause of disruption across 4,172 delayed or cancelled journeys. A daily pipeline feeds the Power BI report on revenue, delays and May ticket forecasts.",
+      description: "Weather was the leading cause of disruption across 4,172 delayed or cancelled journeys. A daily pipeline feeds the Power BI report on revenue, delays and May ticket forecasts. Station coordinates and daily weather come from the Open-Meteo APIs; the places near each station were collected by a Selenium scraper over Google Maps listings.",
       datasetScale: "31,653 journeys · 31 stations"
     },
     githubUrl: "https://github.com/AdhamrEDA11/uk-rail-intelligence-analytics",
