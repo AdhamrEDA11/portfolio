@@ -659,10 +659,6 @@ export const skillCategories = [
       {
         title: "Web Scraping:",
         items: ["Beautiful Soup", "Scrapy"]
-      },
-      {
-        title: "Data Preparation:",
-        items: ["Cleaning & Outlier Handling (IQR)", "Feature Engineering", "KPI Reporting"]
       }
     ]
   },

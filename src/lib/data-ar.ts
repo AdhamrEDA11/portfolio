@@ -577,8 +577,7 @@ export const skillCategoriesAr = [
     category: "Python",
     groups: [
       { title: "المكتبات الأساسية لتحليل البيانات:", items: ["NumPy", "Pandas", "Matplotlib", "Seaborn"] },
-      { title: "استخراج البيانات من الويب:", items: ["Beautiful Soup", "Scrapy"] },
-      { title: "تحضير البيانات:", items: ["التنظيف ومعالجة القيم الشاذة (IQR)", "هندسة الخصائص", "تقارير مؤشرات الأداء"] }
+      { title: "استخراج البيانات من الويب:", items: ["Beautiful Soup", "Scrapy"] }
     ]
   },
   {
