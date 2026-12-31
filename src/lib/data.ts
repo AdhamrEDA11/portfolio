@@ -778,7 +778,7 @@ export const education = {
 };
 
 export const certifications = [
-  {
+{
     title: "IBM Data Analyst Professional Certificate",
     issuer: "IBM",
     date: "Issued Dec 2026",
@@ -787,7 +787,7 @@ export const certifications = [
     image: "/images/certifications/ibm-data-analyst-professional-certificate.webp",
     verifyUrl: "https://coursera.org/verify/professional-cert/ZQGW8NMG2J1Y"
   },
-  {
+{
     title: "Google Data Analytics Professional Certificate",
     issuer: "Google",
     date: "Issued Dec 2026",
@@ -796,7 +796,7 @@ export const certifications = [
     image: "/images/certifications/google-data-analytics-professional-certificate.webp",
     verifyUrl: "https://coursera.org/verify/professional-cert/NFJFSIL70T30"
   },
-  {
+{
     title: "SQL and Relational Databases 101",
     issuer: "IBM / CognitiveClass.ai",
     date: "Issued Aug 2026",
@@ -804,7 +804,7 @@ export const certifications = [
     image: "/images/certifications/ibm-sql-relational-databases.png",
     verifyUrl: "https://courses.cognitiveclass.ai/certificates/1c58bf806b9547238e7397436106360f"
   },
-  {
+{
     title: "Oracle Fusion AI Agent Studio Foundations Associate",
     issuer: "Oracle",
     date: "Issued Aug 2026",
@@ -812,7 +812,7 @@ export const certifications = [
     credentialId: "1Z0-1145-1",
     image: "/images/certifications/oracle-foundations-associate.png"
   },
-  {
+{
     title: "Data Fundamentals",
     issuer: "IBM SkillsBuild",
     date: "Issued Aug 2026",
@@ -820,160 +820,20 @@ export const certifications = [
     image: "/images/certifications/ibm-data-fundamentals.png",
     verifyUrl: "https://www.credly.com/badges/60621dc3-eba2-4ed2-a46c-41a7826c4230"
   },
-  {
+{
     title: "Prepare Data for Looker Dashboards and Reports",
     issuer: "Google Cloud · Skill badge",
     date: "Issued Nov 2026",
     recipient: "Adham Reda",
     image: "/images/certifications/looker-award-full.svg",
     verifyUrl: "https://www.credly.com/go/RPBTsaALHgNVIMVVeNt6yg"
-  },
-  {
-    title: "Foundations: Data, Data, Everywhere",
-    issuer: "Google",
-    date: "Issued Dec 2026",
-    image: "/images/certifications/google-foundations-data-everywhere.webp",
-    verifyUrl: "https://coursera.org/verify/KGL8F5H3BJ64"
-  },
-  {
-    title: "Ask Questions to Make Data-Driven Decisions",
-    issuer: "Google",
-    date: "Issued Dec 2026",
-    image: "/images/certifications/google-ask-questions-data-driven-decisions.webp",
-    verifyUrl: "https://coursera.org/verify/BGGSBHCFZJJ5"
-  },
-  {
-    title: "Prepare Data for Exploration",
-    issuer: "Google",
-    date: "Issued Dec 2026",
-    image: "/images/certifications/google-prepare-data-for-exploration.webp",
-    verifyUrl: "https://coursera.org/verify/C0BI3M1SXO0L"
-  },
-  {
-    title: "Process Data from Dirty to Clean",
-    issuer: "Google",
-    date: "Issued Dec 2026",
-    image: "/images/certifications/google-process-data-dirty-to-clean.webp",
-    verifyUrl: "https://coursera.org/verify/54KADTGOTJ2D"
-  },
-  {
-    title: "Analyze Data to Answer Questions",
-    issuer: "Google",
-    date: "Issued Dec 2026",
-    image: "/images/certifications/google-analyze-data-to-answer-questions.webp",
-    verifyUrl: "https://coursera.org/verify/VYBIWN4ERSLM"
-  },
-  {
-    title: "Share Data Through the Art of Visualization",
-    issuer: "Google",
-    date: "Issued Dec 2026",
-    image: "/images/certifications/google-share-data-art-of-visualization.webp",
-    verifyUrl: "https://coursera.org/verify/2XLV8PLJFMBA"
-  },
-  {
-    title: "Introduction to Data Analysis Using Python",
-    issuer: "Google",
-    date: "Issued Dec 2026",
-    image: "/images/certifications/google-introduction-to-data-analysis-python.webp",
-    verifyUrl: "https://coursera.org/verify/6E0YIW1I02TQ"
-  },
-  {
-    title: "Google Data Analytics Capstone: Complete a Case Study",
-    issuer: "Google",
-    date: "Issued Dec 2026",
-    image: "/images/certifications/google-data-analytics-capstone.webp",
-    verifyUrl: "https://coursera.org/verify/WCB1SM1DH5UP"
-  },
-  {
-    title: "Accelerate Your Job Search with AI",
-    issuer: "Google",
-    date: "Issued Dec 2026",
-    image: "/images/certifications/google-accelerate-job-search-with-ai.webp",
-    verifyUrl: "https://coursera.org/verify/PPCW0YGMOW23"
-  },
-  {
-    title: "Data Analytics Foundations: Turn Data into Insights",
-    issuer: "IBM",
-    date: "Issued Dec 2026",
-    image: "/images/certifications/ibm-data-analytics-foundations.webp",
-    verifyUrl: "https://coursera.org/verify/27BSJD5TRC6A"
-  },
-  {
-    title: "Excel for Data Analysis: Essential Skills & Techniques",
-    issuer: "IBM",
-    date: "Issued Dec 2026",
-    image: "/images/certifications/ibm-excel-for-data-analysis.webp",
-    verifyUrl: "https://coursera.org/verify/0DK2SWX3XAPM"
-  },
-  {
-    title: "Data Visualization and Dashboards with Excel and Cognos",
-    issuer: "IBM",
-    date: "Issued Dec 2026",
-    image: "/images/certifications/ibm-data-visualization-dashboards-excel-cognos.webp",
-    verifyUrl: "https://coursera.org/verify/DJMWJK3CAAS1"
-  },
-  {
-    title: "Python for Data Science & AI: Hands-On Development",
-    issuer: "IBM",
-    date: "Issued Dec 2026",
-    image: "/images/certifications/ibm-python-for-data-science-ai.webp",
-    verifyUrl: "https://coursera.org/verify/KZE99WUTLCQR"
-  },
-  {
-    title: "Python Project for Data Science",
-    issuer: "IBM",
-    date: "Issued Dec 2026",
-    image: "/images/certifications/ibm-python-project-for-data-science.webp",
-    verifyUrl: "https://coursera.org/verify/ZYHWFVC34W76"
-  },
-  {
-    title: "Databases and SQL for Data Science with Python",
-    issuer: "IBM",
-    date: "Issued Dec 2026",
-    image: "/images/certifications/ibm-databases-and-sql-for-data-science.webp",
-    verifyUrl: "https://coursera.org/verify/B0WB1DTB1E6A"
-  },
-  {
-    title: "Data Analysis with Python: From Raw Data to Insights",
-    issuer: "IBM",
-    date: "Issued Dec 2026",
-    image: "/images/certifications/ibm-data-analysis-with-python.webp",
-    verifyUrl: "https://coursera.org/verify/5H2OEM7QBWGE"
-  },
-  {
-    title: "Data Visualization with Python: Hands-On Projects",
-    issuer: "IBM",
-    date: "Issued Dec 2026",
-    image: "/images/certifications/ibm-data-visualization-with-python.webp",
-    verifyUrl: "https://coursera.org/verify/HM89FW0N4VKQ"
-  },
-  {
-    title: "IBM Data Analyst Capstone Project",
-    issuer: "IBM",
-    date: "Issued Dec 2026",
-    image: "/images/certifications/ibm-data-analyst-capstone.webp",
-    verifyUrl: "https://coursera.org/verify/6947A9MBY4ZM"
-  },
-  {
-    title: "Generative AI: Enhance your Data Analytics Career",
-    issuer: "IBM",
-    date: "Issued Dec 2026",
-    image: "/images/certifications/ibm-generative-ai-data-analytics-career.webp",
-    verifyUrl: "https://coursera.org/verify/1OWPTGRCESOE"
-  },
-  {
-    title: "Data Analyst Career Guide and Interview Preparation",
-    issuer: "IBM",
-    date: "Issued Dec 2026",
-    image: "/images/certifications/ibm-data-analyst-career-guide.webp",
-    verifyUrl: "https://coursera.org/verify/X54UDPU6QNFF"
   }
 ];
 
 export const heroStats = [
   { value: String(projects.length), label: "End-to-End Analytics Projects" },
   { value: "5", label: "Core Analytics Tools" },
-  { value: String(certifications.length), label: "Certifications Earned" },
+  { value: "26", label: "Certifications Earned" },
   { value: "Power BI · SQL · Python · Excel · Looker", label: "Toolkit" }
 ];
 
