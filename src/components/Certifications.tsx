@@ -13,7 +13,7 @@ export default function Certifications() {
   return (
     <section id="certifications" className="py-20 sm:py-28">
       <div className="container-x">
-        <SectionHeader title={isAr ? "الشهادات" : "Certifications"} />
+        <SectionHeader title={isAr ? "أبرز الشهادات" : "Selected Certifications"} />
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {certs.map((cert) => (
             <div
@@ -106,4 +106,5 @@ export default function Certifications() {
     </section>
   );
 }
+
 
