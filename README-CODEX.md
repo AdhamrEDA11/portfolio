@@ -66,9 +66,8 @@ src/lib/
   theme-context.tsx           light/dark switch
 public/
   images/                     every screenshot and graphic the site shows
-  Adham_Reda_CV.pdf           the CV the resume button downloads
+  Adham_Reda_CV.pdf           the final approved CV the resume button downloads
   favicon.svg
-cv/Adham_Reda_CV.html         the source of that PDF
 images/00-cover.png           the cover used at the top of README.md
 README.md                     the human-facing repository README
 LICENSE                       MIT (code). Written documents and images are his.
